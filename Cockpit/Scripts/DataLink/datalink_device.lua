@@ -1,4 +1,7 @@
 local lfs = require('lfs')
+-- temporary package path
+package.path = package.path .. ";" ..
+	LockOn_Options.script_path .. [[..\..\Scripts\Hooks\?.lua;]]
 dofile(LockOn_Options.script_path.."common.lua")
 local datalink_commands = dofile(LockOn_Options.script_path.."device_commands.lua")
 local device_commands = datalink_commands.device_commands
@@ -8,6 +11,7 @@ local data_link_command_last = datalink_commands.last_command
 dofile(LockOn_Options.script_path..[[Datalink\definitions.lua]])
 dofile(LockOn_Options.script_path.."animation_defs.lua")
 local plugin_detection = dofile(LockOn_Options.script_path.."third_party_plugin_detection.lua")
+local ContactProcessor = require("ContactProcessor")
 
 -- ======================================================================
 -- DataLink plugin – datalink_device.lua  (avLuaDevice backend)
