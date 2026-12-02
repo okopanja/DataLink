@@ -1,11 +1,12 @@
 -- dofile(LockOn_Options.script_path.."clickable_defs.lua") 
-dofile(LockOn_Options.script_path.."device_commands.lua")
+local datalink_commands = dofile(LockOn_Options.script_path.."device_commands.lua")
 dofile(LockOn_Options.script_path.."devices.lua")
 dofile(LockOn_Options.script_path.."sounds.lua")
 
 local gettext = require("i_18n")
 _ = gettext.translate
 
+local device_commands = datalink_commands.device_commands
 elements = {}
 
 local function create_button(device, action, stop_action, class_types, hint)
@@ -18,6 +19,7 @@ local function create_button(device, action, stop_action, class_types, hint)
 		arg           = {nil},
 		arg_value     = {1},
 		arg_lim       = {{-1, 1}},
+		use_release_message = {true},
 	}
 end
 
@@ -53,43 +55,17 @@ elements.PNT_KP_VEDUS_VEDOM =
         ANIMATION_ARGS.ROT_KP_VEDUS_VEDOM,
         ANIMATION_ARGS.ROT_KP_VEDUS_VEDOM
     },
-    arg_value = {-1, 1},
+    arg_value = {-0.5, 0.5},
     arg_lim = {
-        {-1, 1},
-        {-1, 1},
+        {0, 1},
+        {0, 1},
     },
     updatable = true,
     use_OBB = true,
     cycle = false,
     sound = {{SOUNDS_IDENTIFIERS.ROTARY_TURNED, SOUNDS_IDENTIFIERS.ROTARY_TURNED}},
 	animated = {true, true},
-	animation_speed = {16, 16},
-}
-
-elements.PNT_KP_VEDUS_VEDOM_2 =
-{
-    class = {class_type.TUMB, class_type.TUMB},
-    hint = _("KP/VEDUS/VEDOM"),
-    device = device,
-    action = {
-		device_commands.KP_VEDUS_VEDOM_2,
-		device_commands.KP_VEDUS_VEDOM_2
-	},
-    arg = {
-        ANIMATION_ARGS.ROT_KP_VEDUS_VEDOM_2,
-        ANIMATION_ARGS.ROT_KP_VEDUS_VEDOM_2
-    },
-    arg_value = {-0.1, 0.1},
-    arg_lim = {
-        {KP_VEDUS_VEDOM_POSITIONS.KP, KP_VEDUS_VEDOM_POSITIONS.VEDOM},
-        {KP_VEDUS_VEDOM_POSITIONS.KP, KP_VEDUS_VEDOM_POSITIONS.VEDOM},
-    },
-    updatable = true,
-    use_OBB = true,
-    cycle = false,
-    sound = {{SOUNDS_IDENTIFIERS.ROTARY_TURNED, SOUNDS_IDENTIFIERS.ROTARY_TURNED}},
-	animated = {true, true},
-	animation_speed = {16, 16},
+	animation_speed = {4, 4},
 }
 
 elements.PNT_PARA2_PARA1_GD_OTKL =
@@ -105,15 +81,15 @@ elements.PNT_PARA2_PARA1_GD_OTKL =
         ANIMATION_ARGS.ROT_PARA2_PARA1_GD_OTKL,
         ANIMATION_ARGS.ROT_PARA2_PARA1_GD_OTKL
     },
-    arg_value = {-1, 1},
+    arg_value = {-1 / 3, 1 / 3},
     arg_lim = {
-        {-1, 1},
-        {-1, 1},
+        {0, 1},
+        {0, 1},
     },
     updatable = true,
     use_OBB = true,
     cycle = false,
     sound = {{SOUNDS_IDENTIFIERS.ROTARY_TURNED, SOUNDS_IDENTIFIERS.ROTARY_TURNED}},
 	animated = {true, true},
-	animation_speed = {16, 16},
+	animation_speed = {4, 4},
 }

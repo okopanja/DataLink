@@ -19,7 +19,6 @@ ANIMATION_ARGS = {
     BTN_FIGHTER_GROUP = 35,
     ROT_KP_VEDUS_VEDOM = 70,
     ROT_PARA2_PARA1_GD_OTKL = 71,
-    ROT_KP_VEDUS_VEDOM_2 = 72,
 }
 
 ANIMATION_PARAMS = {
@@ -43,7 +42,6 @@ ANIMATION_PARAMS = {
     BTN_FIGHTER_GROUP   =  "BTN_FIGHTER_GROUP",
     ROT_KP_VEDUS_VEDOM      =  "ROT_KP_VEDUS_VEDOM",
     ROT_PARA2_PARA1_GD_OTKL =  "ROT_PARA2_PARA1_GD_OTKL",
-    ROT_KP_VEDUS_VEDOM_2    =  "ROT_KP_VEDUS_VEDOM_2",
 }
 
 LIGHT_ANIMATION_ARGS = {
@@ -88,26 +86,26 @@ LIGHT_ANIMATION_PARAMS = {
     LIGHT_FIGHTER_GROUP = "LIGHT_FIGHTER_GROUP",
 }
 
--- define numeric values for position
+-- Position is the discrete detent index; arg_value is the normalized
+-- value sent to the clickable element.
 KP_VEDUS_VEDOM_POSITIONS = {
-    ["KP"] = 0, 
-    ["VEDUS"] = 1,
-    ["VEDOM"] = 2
+    ["KP"] = { position = 0, arg_value = 0 },
+    ["VEDUS"] = { position = 1, arg_value = 0.5 },
+    ["VEDOM"] = { position = 2, arg_value = 1 },
 }
 
--- define numeric values for position
 PARA2_PARA1_GD_OTKL_POSITIONS = {
-    ["PARA2"] = 0, 
-    ["PARA1"] = 1,
-    ["GD"] = 2,
-    ["OTKL"] = 3
+    ["PARA2"] = { position = 0, arg_value = 0 },
+    ["PARA1"] = { position = 1, arg_value = 1 / 3 },
+    ["GD"] = { position = 2, arg_value = 2 / 3 },
+    ["OTKL"] = { position = 3, arg_value = 1 },
 }
 
-function lookup_enum_name(enum_table, value)
-    for key, val in pairs(enum_table) do
-        if val == value then
-            return key
+function lookup_enum_position(enum_table, position)
+    for name, entry in pairs(enum_table) do
+        if entry.position == position then
+            return name, entry
         end
     end
-    return nil -- Return nil if the value is not found in the table
+    return nil, nil
 end

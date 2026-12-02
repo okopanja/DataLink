@@ -64,7 +64,7 @@ local function restartRequired(state)
     local handler = MsgWindow.question(message, _("APPLY CHANGES"), _('Restart Now'), _('Restart Later'))
     function handler:onChange(buttonText)
         if buttonText == _('Restart Now') then
-            optionsEditor.setOption("plugins.DataLink.generalEnabled", state)
+            Options.setOption("plugins.DataLink.generalEnabled", state)
             restartME()
         end
     end

@@ -1,6 +1,10 @@
 local lfs = require('lfs')
 dofile(LockOn_Options.script_path.."common.lua")
-dofile(LockOn_Options.script_path.."device_commands.lua")
+local datalink_commands = dofile(LockOn_Options.script_path.."device_commands.lua")
+local device_commands = datalink_commands.device_commands
+local Keys = datalink_commands.keys
+local data_link_command_first = datalink_commands.first_command
+local data_link_command_last = datalink_commands.last_command
 dofile(LockOn_Options.script_path..[[Datalink\definitions.lua]])
 dofile(LockOn_Options.script_path.."animation_defs.lua")
 
@@ -72,8 +76,8 @@ local sound_host = nil
 local sound_button_pressed = nil
 local sound_button_released = nil
 -- Inital value
-local kp_vedus_vedom_position = KP_VEDUS_VEDOM_POSITIONS.VEDOM
-local para2_para1_gd_otkl_position = PARA2_PARA1_GD_OTKL_POSITIONS.PARA2
+local kp_vedus_vedom_position = KP_VEDUS_VEDOM_POSITIONS.VEDOM.position
+local para2_para1_gd_otkl_position = PARA2_PARA1_GD_OTKL_POSITIONS.PARA2.position
 
 print_message_to_user("DataLink debug: "..tostring(DEBUG))
 
@@ -113,9 +117,8 @@ function post_initialize()
 	sound_button_pressed = sound_host:create_sound("Cockpit/button-pressed")
 	sound_button_released = sound_host:create_sound("Cockpit/button-released")
 
-	dev:performClickableAction(device_commands.KP_VEDUS_VEDOM,  kp_vedus_vedom_position / 10, true)
-	dev:performClickableAction(device_commands.PARA2_PARA1_GD_OTKL, para2_para1_gd_otkl_position / 10, true)
-	dev:performClickableAction(device_commands.KP_VEDUS_VEDOM_2, kp_vedus_vedom_position / 10, true)
+	dev:performClickableAction(device_commands.KP_VEDUS_VEDOM, KP_VEDUS_VEDOM_POSITIONS.VEDOM.arg_value, true)
+	dev:performClickableAction(device_commands.PARA2_PARA1_GD_OTKL, PARA2_PARA1_GD_OTKL_POSITIONS.PARA2.arg_value, true)
 	log.info("DataLink: post_initialize complete. Initial positions: KP_VEDUS_VEDOM="..tostring(kp_vedus_vedom_position)..", PARA2_PARA1_GD_OTKL="..tostring(para2_para1_gd_otkl_position))
 	if DEBUG then
 		if DEBUG_DUMMY_TARGETS then
@@ -444,7 +447,11 @@ end
 function animate_datalink_controls(command, value)
 	local device, button_action = math.modf(value)
 	if CockpitBtnPressAnimationParamHandles[command] ~= nil then
-		if value == 1.0 then
+		local animation_value = value
+		if animation_value >= 256 then
+			animation_value = animation_value - math.floor(animation_value)
+		end
+		if animation_value == 1.0 or animation_value > 0.25 then
 			-- Animate button press
 			CockpitBtnPressAnimationParamHandles[command]:set(1.0)			
 			if command >= device_commands.TARGET_01 and command <= device_commands.TARGET_10 then
@@ -480,7 +487,7 @@ function animate_datalink_controls(command, value)
 			-- sound button pressed
 			-- TODO: consider sounding first (e.g. if asynchronous)
 			sound_button_pressed:play_once()
-		elseif value == 0.25 then
+		elseif animation_value == 0.25 or animation_value == 0 then
 			-- Animate button release
 			CockpitBtnPressAnimationParamHandles[command]:set(0.0)
 			if command >= device_commands.TARGET_01 and command <= device_commands.TARGET_10 then
@@ -496,6 +503,10 @@ function animate_datalink_controls(command, value)
 			sound_button_released:play_once()
 		end
 	end	
+end
+
+local function normalized_position(value, last_position)
+	return math.max(0, math.min(math.floor(value * last_position + 0.5), last_position))
 end
 
 function handle_datalink_commands(command, value)
@@ -535,66 +546,52 @@ function handle_datalink_commands(command, value)
 		print_message_to_user("DataLink: received command FIGHTER_GROUP with value "..tostring(value))
 	elseif command == device_commands.KP_VEDUS_VEDOM then
 		log.info("DataLink: received command KP_VEDUS_VEDOM with value "..tostring(value))		
-		kp_vedus_vedom_position = math.max(
-			KP_VEDUS_VEDOM_POSITIONS.KP,
-			math.min(math.floor(value * 10 + 0.5), KP_VEDUS_VEDOM_POSITIONS.VEDOM)
-		)
+		kp_vedus_vedom_position = normalized_position(value, KP_VEDUS_VEDOM_POSITIONS.VEDOM.position)
 		log.info("DataLink: KP_VEDUS_VEDOM position set to "..tostring(kp_vedus_vedom_position))
-		local position_name = lookup_enum_name(KP_VEDUS_VEDOM_POSITIONS, kp_vedus_vedom_position)
+		local position_name = lookup_enum_position(KP_VEDUS_VEDOM_POSITIONS, kp_vedus_vedom_position)
 		log.info("DataLink: KP_VEDUS_VEDOM position name: "..position_name)
 		print_message_to_user("DataLink: received command KP_VEDUS_VEDOM, set to "..position_name.." with value "..tostring(value))
 		
 	elseif command == device_commands.PARA2_PARA1_GD_OTKL then
-		para2_para1_gd_otkl_position = math.max(
-			PARA2_PARA1_GD_OTKL_POSITIONS.PARA2,
-			math.min(math.floor(value * 10 + 0.5), PARA2_PARA1_GD_OTKL_POSITIONS.OTKL)
-		)
-		local position_name = lookup_enum_name(PARA2_PARA1_GD_OTKL_POSITIONS, para2_para1_gd_otkl_position)
+		para2_para1_gd_otkl_position = normalized_position(value, PARA2_PARA1_GD_OTKL_POSITIONS.OTKL.position)
+		local position_name = lookup_enum_position(PARA2_PARA1_GD_OTKL_POSITIONS, para2_para1_gd_otkl_position)
 		print_message_to_user("DataLink: received command PARA2_PARA1_GD_OTKL, set to "..position_name.." with value "..tostring(value))
-	elseif command == device_commands.KP_VEDUS_VEDOM_2 then
-		log.info("DataLink: received command KP_VEDUS_VEDOM_2 with value "..tostring(value))
-		kp_vedus_vedom_position = math.max(
-			KP_VEDUS_VEDOM_POSITIONS.KP,
-			math.min(math.floor(value * 10 + 0.5), KP_VEDUS_VEDOM_POSITIONS.VEDOM)
-		)
-		log.info("DataLink: KP_VEDUS_VEDOM_2 position set to "..tostring(kp_vedus_vedom_position))
-		local position_name = lookup_enum_name(KP_VEDUS_VEDOM_POSITIONS, kp_vedus_vedom_position)
-		log.info("DataLink: KP_VEDUS_VEDOM_2 position name: "..position_name)
-		print_message_to_user("DataLink: received command KP_VEDUS_VEDOM_2, set to "..position_name.." with value "..tostring(value))
 	elseif command == Keys.KP_VEDUS_VEDOM_CW then
 		print_message_to_user("DataLink: received command KP_VEDUS_VEDOM_CW with value "..tostring(value))
 		log.info("DataLink: KP_VEDUS_VEDOM position before CW command: "..tostring(kp_vedus_vedom_position))
-		kp_vedus_vedom_position = math.min(kp_vedus_vedom_position + 1, KP_VEDUS_VEDOM_POSITIONS.VEDOM)
-		dev:performClickableAction(device_commands.KP_VEDUS_VEDOM, kp_vedus_vedom_position / 10, false)
-		dev:performClickableAction(device_commands.KP_VEDUS_VEDOM_2, kp_vedus_vedom_position / 10, false)
+		kp_vedus_vedom_position = math.min(kp_vedus_vedom_position + 1, KP_VEDUS_VEDOM_POSITIONS.VEDOM.position)
+		local _, position = lookup_enum_position(KP_VEDUS_VEDOM_POSITIONS, kp_vedus_vedom_position)
+		dev:performClickableAction(device_commands.KP_VEDUS_VEDOM, position.arg_value, false)
 		log.info("DataLink: KP_VEDUS_VEDOM position after CW command: "..tostring(kp_vedus_vedom_position))
 	elseif command == Keys.KP_VEDUS_VEDOM_CCW then
 		print_message_to_user("DataLink: received command KP_VEDUS_VEDOM_CCW with value "..tostring(value))
 		log.info("DataLink: KP_VEDUS_VEDOM position before CCW command: "..tostring(kp_vedus_vedom_position))
-		kp_vedus_vedom_position = math.max(kp_vedus_vedom_position - 1, KP_VEDUS_VEDOM_POSITIONS.KP)
-		dev:performClickableAction(device_commands.KP_VEDUS_VEDOM, kp_vedus_vedom_position / 10, true)
-		dev:performClickableAction(device_commands.KP_VEDUS_VEDOM_2, kp_vedus_vedom_position / 10, true)
+		kp_vedus_vedom_position = math.max(kp_vedus_vedom_position - 1, KP_VEDUS_VEDOM_POSITIONS.KP.position)
+		local _, position = lookup_enum_position(KP_VEDUS_VEDOM_POSITIONS, kp_vedus_vedom_position)
+		dev:performClickableAction(device_commands.KP_VEDUS_VEDOM, position.arg_value, true)
 		log.info("DataLink: KP_VEDUS_VEDOM position after CCW command: "..tostring(kp_vedus_vedom_position))
 	elseif command == Keys.PARA2_PARA1_GD_OTKL_CW then
 		print_message_to_user("DataLink: received command PARA2_PARA1_GD_OTKL_CW with value "..tostring(value))
 		para2_para1_gd_otkl_position = math.min(
 			para2_para1_gd_otkl_position + 1,
-			PARA2_PARA1_GD_OTKL_POSITIONS.OTKL
+			PARA2_PARA1_GD_OTKL_POSITIONS.OTKL.position
 		)
+		local _, position = lookup_enum_position(PARA2_PARA1_GD_OTKL_POSITIONS, para2_para1_gd_otkl_position)
 		dev:performClickableAction(
 			device_commands.PARA2_PARA1_GD_OTKL,
-			para2_para1_gd_otkl_position / 10,
+			position.arg_value,
 			false
 		)
 	elseif command == Keys.PARA2_PARA1_GD_OTKL_CCW then
 		print_message_to_user("DataLink: received command PARA2_PARA1_GD_OTKL_CCW with value "..tostring(value))
 		para2_para1_gd_otkl_position = math.max(
 			para2_para1_gd_otkl_position - 1,
-			PARA2_PARA1_GD_OTKL_POSITIONS.PARA2
+			PARA2_PARA1_GD_OTKL_POSITIONS.PARA2.position
 		)
+		local _, position = lookup_enum_position(PARA2_PARA1_GD_OTKL_POSITIONS, para2_para1_gd_otkl_position)
 		dev:performClickableAction(
 			device_commands.PARA2_PARA1_GD_OTKL,
-			para2_para1_gd_otkl_position / 10,
+			position.arg_value,
 			false
 		)
 	end

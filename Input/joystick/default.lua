@@ -1,5 +1,7 @@
 dofile(folder..[[../../Cockpit/Scripts/devices.lua]])
-dofile(folder..[[../../Cockpit/Scripts/device_commands.lua]])
+local datalink_commands = dofile(folder..[[../../Cockpit/Scripts/device_commands.lua]])
+local device_commands = datalink_commands.device_commands
+local Keys = datalink_commands.keys
 dofile(folder..[[../../Cockpit/Scripts/animation_defs.lua]])
 
 return {
@@ -21,7 +23,7 @@ return {
         },
         {
             down = device_commands.KP_VEDUS_VEDOM,
-            value_down = KP_VEDUS_VEDOM_POSITIONS.KP / 10,
+            value_down = KP_VEDUS_VEDOM_POSITIONS.KP.arg_value,
             cockpit_device_id = devices.DATALINK,
             name = _("DataLink Role Selector - KP"),
             category = {
@@ -30,7 +32,7 @@ return {
         },
         {
             down = device_commands.KP_VEDUS_VEDOM,
-            value_down = KP_VEDUS_VEDOM_POSITIONS.VEDUS / 10,
+            value_down = KP_VEDUS_VEDOM_POSITIONS.VEDUS.arg_value,
             cockpit_device_id = devices.DATALINK,
             name = _("DataLink Role Selector - VEDUS"),
             category = {
@@ -39,7 +41,7 @@ return {
         },
         {
             down = device_commands.KP_VEDUS_VEDOM,
-            value_down = KP_VEDUS_VEDOM_POSITIONS.VEDOM / 10,
+            value_down = KP_VEDUS_VEDOM_POSITIONS.VEDOM.arg_value,
             cockpit_device_id = devices.DATALINK,
             name = _("DataLink Role Selector - VEDOM"),
             category = {
@@ -64,7 +66,7 @@ return {
         },
         {
             down = device_commands.PARA2_PARA1_GD_OTKL,
-            value_down = PARA2_PARA1_GD_OTKL_POSITIONS.PARA2 / 10,
+            value_down = PARA2_PARA1_GD_OTKL_POSITIONS.PARA2.arg_value,
             cockpit_device_id = devices.DATALINK,
             name = _("DataLink Para2/Para1/GD/Otkl Selector - PARA2"),
             category = {
@@ -73,7 +75,7 @@ return {
         },
         {
             down = device_commands.PARA2_PARA1_GD_OTKL,
-            value_down = PARA2_PARA1_GD_OTKL_POSITIONS.PARA1 / 10,
+            value_down = PARA2_PARA1_GD_OTKL_POSITIONS.PARA1.arg_value,
             cockpit_device_id = devices.DATALINK,
             name = _("DataLink Para2/Para1/GD/Otkl Selector - PARA1"),
             category = {
@@ -82,7 +84,7 @@ return {
         },
         {
             down = device_commands.PARA2_PARA1_GD_OTKL,
-            value_down = PARA2_PARA1_GD_OTKL_POSITIONS.GD / 10,
+            value_down = PARA2_PARA1_GD_OTKL_POSITIONS.GD.arg_value,
             cockpit_device_id = devices.DATALINK,
             name = _("DataLink Para2/Para1/GD/Otkl Selector - GD"),
             category = {
@@ -91,7 +93,7 @@ return {
         },
         {
             down = device_commands.PARA2_PARA1_GD_OTKL,
-            value_down = PARA2_PARA1_GD_OTKL_POSITIONS.OTKL / 10,
+            value_down = PARA2_PARA1_GD_OTKL_POSITIONS.OTKL.arg_value,
             cockpit_device_id = devices.DATALINK,
             name = _("DataLink Para2/Para1/GD/Otkl Selector - OTKL"),
             category = {
