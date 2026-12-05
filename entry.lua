@@ -9,7 +9,7 @@ declare_plugin("DataLink", {
 	version      = VERSION_INFO.version,
 	state        = "installed",
 	info         = _("DataLink overlay panel for Flanker cockpit.\nDisplays a configurable overlay positioned over the cockpit centre display."),
-	load_immediate = true,
+	load_immediately = true,
 	Skins	=
 	{
 		{

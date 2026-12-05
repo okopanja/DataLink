@@ -96,9 +96,10 @@ KP_VEDUS_VEDOM_POSITIONS = {
 
 PARA2_PARA1_GD_OTKL_POSITIONS = {
     ["PARA2"] = { position = 0, arg_value = 0 },
-    ["PARA1"] = { position = 1, arg_value = 1 / 3 },
-    ["GD"] = { position = 2, arg_value = 2 / 3 },
-    ["OTKL"] = { position = 3, arg_value = 1 },
+    ["PARA1"] = { position = 1, arg_value = 0.25 },
+    ["GUIDANCE"] = { position = 2, arg_value = 0.5 },
+    ["GD"] = { position = 3, arg_value = 0.75 },
+    ["OTKL"] = { position = 4, arg_value = 1 },
 }
 
 function lookup_enum_position(enum_table, position)

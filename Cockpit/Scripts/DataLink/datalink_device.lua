@@ -296,6 +296,7 @@ end
 -- Command processing of device
 
 function SetCommand(command, value)
+	log.info("DataLink: SetCommand: command="..tostring(command).." value="..tostring(value))
 	if command == iCommandPlaneZoomIn then
 		zoom_level = math.max(zoom_level - 1, 1)
 		update_contacts(received_contacts)
@@ -413,16 +414,6 @@ function SetCommand(command, value)
 	elseif command == DL_COMMAND_ID - 1 then
 		log.info("DataLink: received command 123559 with value "..tostring(value))
 		toggle_visibility_handle:set(toggle_visibility_handle:get() > 0.5 and 0.0 or 1.0)
-		-- me_script = [[
-		-- 	local r={}
-		-- 	for _,m in pairs(trigger.misc.getMarkPanels()) do 
-		-- 		r[#r+1]={time=timer.getTime(),coordinates=m.pos,text=m.text}
-		-- 	end
-		-- 	return #r, r
-		-- ]]
-		-- a, b = a_do_script(me_script)
-		-- log.info("DataLink: Markers: "..tostring(a))
-		-- log.info("DataLink: Markers: "..inspect(b))
 	elseif command >= data_link_command_first and command <= data_link_command_last then
 		log.info("DataLink: trying to animate and sound for command "..tostring(command).." with value "..tostring(value))
 		print_message_to_user("DataLink: trying to animate and sound for command "..tostring(command).." with value "..tostring(value))
@@ -445,13 +436,9 @@ function register_datalink_commands()
 end
 
 function animate_datalink_controls(command, value)
-	local device, button_action = math.modf(value)
+	-- local device, button_action = math.modf(value)
 	if CockpitBtnPressAnimationParamHandles[command] ~= nil then
-		local animation_value = value
-		if animation_value >= 256 then
-			animation_value = animation_value - math.floor(animation_value)
-		end
-		if animation_value == 1.0 or animation_value > 0.25 then
+		if value == 1.0 then
 			-- Animate button press
 			CockpitBtnPressAnimationParamHandles[command]:set(1.0)			
 			if command >= device_commands.TARGET_01 and command <= device_commands.TARGET_10 then
@@ -487,7 +474,7 @@ function animate_datalink_controls(command, value)
 			-- sound button pressed
 			-- TODO: consider sounding first (e.g. if asynchronous)
 			sound_button_pressed:play_once()
-		elseif animation_value == 0.25 or animation_value == 0 then
+		elseif value == 0 then
 			-- Animate button release
 			CockpitBtnPressAnimationParamHandles[command]:set(0.0)
 			if command >= device_commands.TARGET_01 and command <= device_commands.TARGET_10 then
@@ -547,30 +534,29 @@ function handle_datalink_commands(command, value)
 	elseif command == device_commands.KP_VEDUS_VEDOM then
 		log.info("DataLink: received command KP_VEDUS_VEDOM with value "..tostring(value))		
 		kp_vedus_vedom_position = normalized_position(value, KP_VEDUS_VEDOM_POSITIONS.VEDOM.position)
-		log.info("DataLink: KP_VEDUS_VEDOM position set to "..tostring(kp_vedus_vedom_position))
 		local position_name = lookup_enum_position(KP_VEDUS_VEDOM_POSITIONS, kp_vedus_vedom_position)
-		log.info("DataLink: KP_VEDUS_VEDOM position name: "..position_name)
+		log.info("DataLink: received command KP_VEDUS_VEDOM, set to "..position_name.." with value "..tostring(value))
 		print_message_to_user("DataLink: received command KP_VEDUS_VEDOM, set to "..position_name.." with value "..tostring(value))
-		
 	elseif command == device_commands.PARA2_PARA1_GD_OTKL then
 		para2_para1_gd_otkl_position = normalized_position(value, PARA2_PARA1_GD_OTKL_POSITIONS.OTKL.position)
 		local position_name = lookup_enum_position(PARA2_PARA1_GD_OTKL_POSITIONS, para2_para1_gd_otkl_position)
+		log.info("DataLink: received command PARA2_PARA1_GD_OTKL, set to "..position_name.." with value "..tostring(value))
 		print_message_to_user("DataLink: received command PARA2_PARA1_GD_OTKL, set to "..position_name.." with value "..tostring(value))
-	elseif command == Keys.KP_VEDUS_VEDOM_CW then
+	elseif command == device_commands.KP_VEDUS_VEDOM_CW then
 		print_message_to_user("DataLink: received command KP_VEDUS_VEDOM_CW with value "..tostring(value))
 		log.info("DataLink: KP_VEDUS_VEDOM position before CW command: "..tostring(kp_vedus_vedom_position))
 		kp_vedus_vedom_position = math.min(kp_vedus_vedom_position + 1, KP_VEDUS_VEDOM_POSITIONS.VEDOM.position)
 		local _, position = lookup_enum_position(KP_VEDUS_VEDOM_POSITIONS, kp_vedus_vedom_position)
 		dev:performClickableAction(device_commands.KP_VEDUS_VEDOM, position.arg_value, false)
 		log.info("DataLink: KP_VEDUS_VEDOM position after CW command: "..tostring(kp_vedus_vedom_position))
-	elseif command == Keys.KP_VEDUS_VEDOM_CCW then
+	elseif command == device_commands.KP_VEDUS_VEDOM_CCW then
 		print_message_to_user("DataLink: received command KP_VEDUS_VEDOM_CCW with value "..tostring(value))
 		log.info("DataLink: KP_VEDUS_VEDOM position before CCW command: "..tostring(kp_vedus_vedom_position))
 		kp_vedus_vedom_position = math.max(kp_vedus_vedom_position - 1, KP_VEDUS_VEDOM_POSITIONS.KP.position)
 		local _, position = lookup_enum_position(KP_VEDUS_VEDOM_POSITIONS, kp_vedus_vedom_position)
-		dev:performClickableAction(device_commands.KP_VEDUS_VEDOM, position.arg_value, true)
+		dev:performClickableAction(device_commands.KP_VEDUS_VEDOM, position.arg_value, false)
 		log.info("DataLink: KP_VEDUS_VEDOM position after CCW command: "..tostring(kp_vedus_vedom_position))
-	elseif command == Keys.PARA2_PARA1_GD_OTKL_CW then
+	elseif command == device_commands.PARA2_PARA1_GD_OTKL_CW then
 		print_message_to_user("DataLink: received command PARA2_PARA1_GD_OTKL_CW with value "..tostring(value))
 		para2_para1_gd_otkl_position = math.min(
 			para2_para1_gd_otkl_position + 1,
@@ -582,7 +568,7 @@ function handle_datalink_commands(command, value)
 			position.arg_value,
 			false
 		)
-	elseif command == Keys.PARA2_PARA1_GD_OTKL_CCW then
+	elseif command == device_commands.PARA2_PARA1_GD_OTKL_CCW then
 		print_message_to_user("DataLink: received command PARA2_PARA1_GD_OTKL_CCW with value "..tostring(value))
 		para2_para1_gd_otkl_position = math.max(
 			para2_para1_gd_otkl_position - 1,

@@ -8,14 +8,18 @@ return {
     keyCommands = {
         -- Start: KP_VEDUS_VEDOM
         {
-            down = Keys.KP_VEDUS_VEDOM_CW,
+            down = device_commands.KP_VEDUS_VEDOM_CW,
+            value_down = 1,
+            cockpit_device_id = DATALINK_INPUT_DEVICE_ID,
             name = _("DataLink Role Selector - CW"),
             category = {
                 _('Instrument Panel'),
             }
         },
         {
-            down = Keys.KP_VEDUS_VEDOM_CCW,
+            down = device_commands.KP_VEDUS_VEDOM_CCW,
+            value_down = 1,
+            cockpit_device_id = DATALINK_INPUT_DEVICE_ID,
             name = _("DataLink Role Selector - CCW"),
             category = {
                 _('Instrument Panel'),
@@ -24,7 +28,7 @@ return {
         {
             down = device_commands.KP_VEDUS_VEDOM,
             value_down = KP_VEDUS_VEDOM_POSITIONS.KP.arg_value,
-            cockpit_device_id = devices.DATALINK, 
+            cockpit_device_id = DATALINK_INPUT_DEVICE_ID, 
             name = _("DataLink Role Selector - KP"),
             category = {
                 _('Instrument Panel'),
@@ -33,7 +37,7 @@ return {
         {
             down = device_commands.KP_VEDUS_VEDOM,
             value_down = KP_VEDUS_VEDOM_POSITIONS.VEDUS.arg_value,
-            cockpit_device_id = devices.DATALINK, 
+            cockpit_device_id = DATALINK_INPUT_DEVICE_ID, 
             name = _("DataLink Role Selector - VEDUS"),
             category = {
                 _('Instrument Panel'),
@@ -42,7 +46,7 @@ return {
         {
             down = device_commands.KP_VEDUS_VEDOM,
             value_down = KP_VEDUS_VEDOM_POSITIONS.VEDOM.arg_value,
-            cockpit_device_id = devices.DATALINK, 
+            cockpit_device_id = DATALINK_INPUT_DEVICE_ID, 
             name = _("DataLink Role Selector - VEDOM"),
             category = {
                 _('Instrument Panel'),
@@ -51,14 +55,18 @@ return {
         -- End: KP_VEDUS_VEDOM
         -- Start: PARA2_PARA1_GD_OTKL
         {
-            down = Keys.PARA2_PARA1_GD_OTKL_CW,
+            down = device_commands.PARA2_PARA1_GD_OTKL_CW,
+            value_down = 1,
+            cockpit_device_id = DATALINK_INPUT_DEVICE_ID,
             name = _("DataLink Para2/Para1/GD/Otkl Selector - CW"),
             category = {
                 _('Instrument Panel'),
             }
         },
         {
-            down = Keys.PARA2_PARA1_GD_OTKL_CCW,
+            down = device_commands.PARA2_PARA1_GD_OTKL_CCW,
+            value_down = 1,
+            cockpit_device_id = DATALINK_INPUT_DEVICE_ID,
             name = _("DataLink Para2/Para1/GD/Otkl Selector - CCW"),
             category = {
                 _('Instrument Panel'),
@@ -67,7 +75,7 @@ return {
         {
             down = device_commands.PARA2_PARA1_GD_OTKL,
             value_down = PARA2_PARA1_GD_OTKL_POSITIONS.PARA2.arg_value,
-            cockpit_device_id = devices.DATALINK, 
+            cockpit_device_id = DATALINK_INPUT_DEVICE_ID, 
             name = _("DataLink Para2/Para1/GD/Otkl Selector - PARA2"),
             category = {
                 _('Instrument Panel'),
@@ -76,7 +84,7 @@ return {
         {
             down = device_commands.PARA2_PARA1_GD_OTKL,
             value_down = PARA2_PARA1_GD_OTKL_POSITIONS.PARA1.arg_value,
-            cockpit_device_id = devices.DATALINK, 
+            cockpit_device_id = DATALINK_INPUT_DEVICE_ID, 
             name = _("DataLink Para2/Para1/GD/Otkl Selector - PARA1"),
             category = {
                 _('Instrument Panel'),
@@ -84,8 +92,17 @@ return {
         },
         {
             down = device_commands.PARA2_PARA1_GD_OTKL,
+            value_down = PARA2_PARA1_GD_OTKL_POSITIONS.GUIDANCE.arg_value,
+            cockpit_device_id = DATALINK_INPUT_DEVICE_ID,
+            name = _("DataLink Para2/Para1/GD/Otkl Selector - GUIDANCE"),
+            category = {
+                _('Instrument Panel'),
+            }
+        },
+        {
+            down = device_commands.PARA2_PARA1_GD_OTKL,
             value_down = PARA2_PARA1_GD_OTKL_POSITIONS.GD.arg_value,
-            cockpit_device_id = devices.DATALINK, 
+            cockpit_device_id = DATALINK_INPUT_DEVICE_ID, 
             name = _("DataLink Para2/Para1/GD/Otkl Selector - GD"),
             category = {
                 _('Instrument Panel'),
@@ -94,7 +111,7 @@ return {
         {
             down = device_commands.PARA2_PARA1_GD_OTKL,
             value_down = PARA2_PARA1_GD_OTKL_POSITIONS.OTKL.arg_value,
-            cockpit_device_id = devices.DATALINK, 
+            cockpit_device_id = DATALINK_INPUT_DEVICE_ID, 
             name = _("DataLink Para2/Para1/GD/Otkl Selector - OTKL"),
             category = {
                 _('Instrument Panel'),
