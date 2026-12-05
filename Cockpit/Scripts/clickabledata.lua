@@ -72,18 +72,18 @@ elements.PNT_KP_VEDUS_VEDOM =
 	animation_speed = {4, 4},
 }
 
-elements.PNT_PARA2_PARA1_GD_OTKL =
+elements.PNT_PARA2_PARA1_GUIDANCE_GD_OTKL =
 {
     class = {class_type.TUMB, class_type.TUMB},
-    hint = _("PARA2/PARA1/GD OTKL"),
+    hint = _("PARA2/PARA1/GUIDANCE/GD/OTKL"),
     device = device,
     action = {
-		device_commands.PARA2_PARA1_GD_OTKL,
-		device_commands.PARA2_PARA1_GD_OTKL
+		device_commands.PARA2_PARA1_GUIDANCE_GD_OTKL,
+		device_commands.PARA2_PARA1_GUIDANCE_GD_OTKL
 	},
     arg = {
-        ANIMATION_ARGS.ROT_PARA2_PARA1_GD_OTKL,
-        ANIMATION_ARGS.ROT_PARA2_PARA1_GD_OTKL
+        ANIMATION_ARGS.ROT_PARA2_PARA1_GUIDANCE_GD_OTKL,
+        ANIMATION_ARGS.ROT_PARA2_PARA1_GUIDANCE_GD_OTKL
     },
     arg_value = {-1 / 4, 1 / 4},
     arg_lim = {

@@ -29,16 +29,16 @@ device_commands.FIGHTER_GROUP = counter()
 
 -- Rotary switch commands
 device_commands.KP_VEDUS_VEDOM = counter()
-device_commands.PARA2_PARA1_GD_OTKL = counter()
+device_commands.PARA2_PARA1_GUIDANCE_GD_OTKL = counter()
 device_commands.KP_VEDUS_VEDOM_CW = counter()
 device_commands.KP_VEDUS_VEDOM_CCW = counter()
-device_commands.PARA2_PARA1_GD_OTKL_CW = counter()
-device_commands.PARA2_PARA1_GD_OTKL_CCW = counter()
+device_commands.PARA2_PARA1_GUIDANCE_GD_OTKL_CW = counter()
+device_commands.PARA2_PARA1_GUIDANCE_GD_OTKL_CCW = counter()
 
 local keys = {}
 
 local first_command = device_commands.TARGET_01
-local last_command = device_commands.PARA2_PARA1_GD_OTKL_CCW
+local last_command = device_commands.PARA2_PARA1_GUIDANCE_GD_OTKL_CCW
 
 return {
 	device_commands = device_commands,

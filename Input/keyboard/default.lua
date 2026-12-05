@@ -53,73 +53,73 @@ local profile = {
             }
         },
         -- End: KP_VEDUS_VEDOM
-        -- Start: PARA2_PARA1_GD_OTKL
+        -- Start: PARA2_PARA1_GUIDANCE_GD_OTKL
         {
-            down = device_commands.PARA2_PARA1_GD_OTKL_CW,
+            down = device_commands.PARA2_PARA1_GUIDANCE_GD_OTKL_CW,
             value_down = 1,
             cockpit_device_id = DATALINK_INPUT_DEVICE_ID,
             combos = {{key = ']', reformers = {'LCtrl', 'LShift'}}},
-            name = _("DataLink Para2/Para1/GD/Otkl Selector - CW"),
+            name = _("DataLink Para2/Para1/Guidance/GD/Otkl Selector - CW"),
             category = {
                 _('Instrument Panel'),
             }
         },
         {
-            down = device_commands.PARA2_PARA1_GD_OTKL_CCW,
+            down = device_commands.PARA2_PARA1_GUIDANCE_GD_OTKL_CCW,
             value_down = 1,
             cockpit_device_id = DATALINK_INPUT_DEVICE_ID,
             combos = {{key = '[', reformers = {'LCtrl', 'LShift'}}},
-            name = _("DataLink Para2/Para1/GD/Otkl Selector - CCW"),
+            name = _("DataLink Para2/Para1/Guidance/GD/Otkl Selector - CCW"),
             category = {
                 _('Instrument Panel'),
             }
         },
         {
-            down = device_commands.PARA2_PARA1_GD_OTKL,
-            value_down = PARA2_PARA1_GD_OTKL_POSITIONS.PARA2.arg_value,
+            down = device_commands.PARA2_PARA1_GUIDANCE_GD_OTKL,
+            value_down = PARA2_PARA1_GUIDANCE_GD_OTKL_POSITIONS.PARA2.arg_value,
             cockpit_device_id = DATALINK_INPUT_DEVICE_ID,
-            name = _("DataLink Para2/Para1/GD/Otkl Selector - PARA2"),
+            name = _("DataLink Para2/Para1/Guidance/GD/Otkl Selector - PARA2"),
             category = {
                 _('Instrument Panel'),
             }
         },
         {
-            down = device_commands.PARA2_PARA1_GD_OTKL,
-            value_down = PARA2_PARA1_GD_OTKL_POSITIONS.PARA1.arg_value,
+            down = device_commands.PARA2_PARA1_GUIDANCE_GD_OTKL,
+            value_down = PARA2_PARA1_GUIDANCE_GD_OTKL_POSITIONS.PARA1.arg_value,
             cockpit_device_id = DATALINK_INPUT_DEVICE_ID,
-            name = _("DataLink Para2/Para1/GD/Otkl Selector - PARA1"),
+            name = _("DataLink Para2/Para1/Guidance/GD/Otkl Selector - PARA1"),
             category = {
                 _('Instrument Panel'),
             }
         },
         {
-            down = device_commands.PARA2_PARA1_GD_OTKL,
-            value_down = PARA2_PARA1_GD_OTKL_POSITIONS.GUIDANCE.arg_value,
+            down = device_commands.PARA2_PARA1_GUIDANCE_GD_OTKL,
+            value_down = PARA2_PARA1_GUIDANCE_GD_OTKL_POSITIONS.GUIDANCE.arg_value,
             cockpit_device_id = DATALINK_INPUT_DEVICE_ID,
-            name = _("DataLink Para2/Para1/GD/Otkl Selector - GUIDANCE"),
+            name = _("DataLink Para2/Para1/Guidance/GD/Otkl Selector - GUIDANCE"),
             category = {
                 _('Instrument Panel'),
             }
         },
         {
-            down = device_commands.PARA2_PARA1_GD_OTKL,
-            value_down = PARA2_PARA1_GD_OTKL_POSITIONS.GD.arg_value,
+            down = device_commands.PARA2_PARA1_GUIDANCE_GD_OTKL,
+            value_down = PARA2_PARA1_GUIDANCE_GD_OTKL_POSITIONS.GD.arg_value,
             cockpit_device_id = DATALINK_INPUT_DEVICE_ID,
-            name = _("DataLink Para2/Para1/GD/Otkl Selector - GD"),
+            name = _("DataLink Para2/Para1/Guidance/GD/Otkl Selector - GD"),
             category = {
                 _('Instrument Panel'),
             }
         },
         {
-            down = device_commands.PARA2_PARA1_GD_OTKL,
-            value_down = PARA2_PARA1_GD_OTKL_POSITIONS.OTKL.arg_value,
+            down = device_commands.PARA2_PARA1_GUIDANCE_GD_OTKL,
+            value_down = PARA2_PARA1_GUIDANCE_GD_OTKL_POSITIONS.OTKL.arg_value,
             cockpit_device_id = DATALINK_INPUT_DEVICE_ID,
-            name = _("DataLink Para2/Para1/GD/Otkl Selector - OTKL"),
+            name = _("DataLink Para2/Para1/Guidance/GD/Otkl Selector - OTKL"),
             category = {
                 _('Instrument Panel'),
             }
         },
-        -- End: PARA2_PARA1_GD_OTKL
+        -- End: PARA2_PARA1_GUIDANCE_GD_OTKL
     },
     -- axisCommands = {
     -- }
