@@ -72,9 +72,6 @@ local DEVICE_STATES = {
 }
 
 local device_state = DEVICE_STATES.NO_CONTACTS
-local sound_host = nil
-local sound_button_pressed = nil
-local sound_button_released = nil
 -- Inital value
 local kp_vedus_vedom_position = KP_VEDUS_VEDOM_POSITIONS.VEDOM.position
 local para2_para1_gd_otkl_position = PARA2_PARA1_GD_OTKL_POSITIONS.PARA2.position
@@ -113,9 +110,6 @@ function post_initialize()
 	end
 	-- Turn on cockpit click functionality
 	dispatch_action(nil,iCommandCockpitClickModeOnOff)
-	sound_host = create_sound_host("COCKPIT_CLICKS","3D")
-	sound_button_pressed = sound_host:create_sound("Cockpit/button-pressed")
-	sound_button_released = sound_host:create_sound("Cockpit/button-released")
 
 	dev:performClickableAction(device_commands.KP_VEDUS_VEDOM, KP_VEDUS_VEDOM_POSITIONS.VEDOM.arg_value, true)
 	dev:performClickableAction(device_commands.PARA2_PARA1_GD_OTKL, PARA2_PARA1_GD_OTKL_POSITIONS.PARA2.arg_value, true)
@@ -154,26 +148,6 @@ for i = 1, #ContactParameterNames do
     VISIBLE  = get_param_handle(ContactParameterNames[i].VISIBLE),
   }
 end
-local CockpitBtnPressAnimationParamHandles = {
-	[device_commands.TARGET_01] = get_param_handle(ANIMATION_PARAMS.BTN_TARGET_01),
-	[device_commands.TARGET_02] = get_param_handle(ANIMATION_PARAMS.BTN_TARGET_02),
-	[device_commands.TARGET_03] = get_param_handle(ANIMATION_PARAMS.BTN_TARGET_03),
-	[device_commands.TARGET_04] = get_param_handle(ANIMATION_PARAMS.BTN_TARGET_04),
-	[device_commands.TARGET_05] = get_param_handle(ANIMATION_PARAMS.BTN_TARGET_05),
-	[device_commands.TARGET_06] = get_param_handle(ANIMATION_PARAMS.BTN_TARGET_06),
-	[device_commands.TARGET_07] = get_param_handle(ANIMATION_PARAMS.BTN_TARGET_07),
-	[device_commands.TARGET_08] = get_param_handle(ANIMATION_PARAMS.BTN_TARGET_08),
-	[device_commands.TARGET_09] = get_param_handle(ANIMATION_PARAMS.BTN_TARGET_09),
-	[device_commands.TARGET_10] = get_param_handle(ANIMATION_PARAMS.BTN_TARGET_10),
-	[device_commands.VVOD] = get_param_handle(ANIMATION_PARAMS.BTN_VVOD),
-	[device_commands.SBROS] = get_param_handle(ANIMATION_PARAMS.BTN_SBROS),
-	[device_commands.FIGHTER_01] = get_param_handle(ANIMATION_PARAMS.BTN_FIGHTER_01),
-	[device_commands.FIGHTER_02] = get_param_handle(ANIMATION_PARAMS.BTN_FIGHTER_02),
-	[device_commands.FIGHTER_03] = get_param_handle(ANIMATION_PARAMS.BTN_FIGHTER_03),
-	[device_commands.FIGHTER_04] = get_param_handle(ANIMATION_PARAMS.BTN_FIGHTER_04),
-	[device_commands.FIGHTER_GROUP] = get_param_handle(ANIMATION_PARAMS.BTN_FIGHTER_GROUP),
-}
-
 local CockpitLightPressAnimationParamHandles = {
 	[device_commands.TARGET_01] = get_param_handle(LIGHT_ANIMATION_PARAMS.LIGHT_TARGET_01),
 	[device_commands.TARGET_02] = get_param_handle(LIGHT_ANIMATION_PARAMS.LIGHT_TARGET_02),
@@ -436,11 +410,12 @@ function register_datalink_commands()
 end
 
 function animate_datalink_controls(command, value)
-	-- local device, button_action = math.modf(value)
-	if CockpitBtnPressAnimationParamHandles[command] ~= nil then
+	-- Button press/release animation is handled by the clickable element
+	-- itself (see clickabledata.lua); this only toggles the associated
+	-- indicator light.
+	if CockpitLightPressAnimationParamHandles[command] ~= nil then
 		if value == 1.0 then
-			-- Animate button press
-			CockpitBtnPressAnimationParamHandles[command]:set(1.0)			
+			-- Light: toggle on press
 			if command >= device_commands.TARGET_01 and command <= device_commands.TARGET_10 then
 				-- togle light on/off
 				CockpitLightPressAnimationParamHandles[command]:set(1.0 - CockpitLightPressAnimationParamHandles[command]:get(1.0))
@@ -471,12 +446,9 @@ function animate_datalink_controls(command, value)
 					end
 				end
 			end
-			-- sound button pressed
-			-- TODO: consider sounding first (e.g. if asynchronous)
-			sound_button_pressed:play_once()
+			-- TODO: consider adding a light-on sound here (e.g. if asynchronous)
 		elseif value == 0 then
-			-- Animate button release
-			CockpitBtnPressAnimationParamHandles[command]:set(0.0)
+			-- Light: release logic
 			if command >= device_commands.TARGET_01 and command <= device_commands.TARGET_10 then
 				-- do nothing, the light stays on
 			elseif command == device_commands.VVOD or command == device_commands.SBROS then
@@ -485,9 +457,7 @@ function animate_datalink_controls(command, value)
 			elseif command >= device_commands.FIGHTER_01 and command <= device_commands.FIGHTER_GROUP then
 				-- do nothing, the light stays on
 			end
-			-- sound button released
-			-- TODO: consider sounding first (e.g. if asynchronous)
-			sound_button_released:play_once()
+			-- TODO: consider adding a light-off sound here (e.g. if asynchronous)
 		end
 	end	
 end

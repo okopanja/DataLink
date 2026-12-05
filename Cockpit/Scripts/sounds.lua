@@ -6,6 +6,7 @@ local function counter()
 end
 
 SOUNDS_IDENTIFIERS = {
-	ROTARY_TURNED = counter()
+	ROTARY_TURNED = counter(),
+	BUTTON_PRESSED = counter(),
+	BUTTON_RELEASED = counter(),
 }
-
