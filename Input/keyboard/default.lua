@@ -58,7 +58,7 @@ local profile = {
             down = device_commands.PARA2_PARA1_GUIDANCE_GD_OTKL_CW,
             value_down = 1,
             cockpit_device_id = DATALINK_INPUT_DEVICE_ID,
-            combos = {{key = ']', reformers = {'LCtrl', 'LShift'}}},
+            -- combos = {{key = ']', reformers = {'LCtrl', 'LShift'}}},
             name = _("DataLink Para2/Para1/Guidance/GD/Otkl Selector - CW"),
             category = {
                 _('Instrument Panel'),
@@ -68,7 +68,7 @@ local profile = {
             down = device_commands.PARA2_PARA1_GUIDANCE_GD_OTKL_CCW,
             value_down = 1,
             cockpit_device_id = DATALINK_INPUT_DEVICE_ID,
-            combos = {{key = '[', reformers = {'LCtrl', 'LShift'}}},
+            -- combos = {{key = '[', reformers = {'LCtrl', 'LShift'}}},
             name = _("DataLink Para2/Para1/Guidance/GD/Otkl Selector - CCW"),
             category = {
                 _('Instrument Panel'),
