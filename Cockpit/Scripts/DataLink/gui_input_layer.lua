@@ -28,7 +28,17 @@ local UpdateManager = require('UpdateManager')
 dofile(lfs.writedir() .. [[Mods\tech\DataLink\Cockpit\Scripts\common.lua]])
 
 local LAYER_NAME = 'Unit DataLink'
-local layerCreated = false
+
+-- The engine drops/recreates unit layers on every mission (re)load, so the layer's
+-- existence has to be checked each time instead of being remembered.
+local function isLayerLoaded()
+	for _, name in ipairs(Input.getLoadedLayers()) do
+		if name == LAYER_NAME then
+			return true
+		end
+	end
+	return false
+end
 
 local function isSupportedAndEnabled()
 	local unitType = DCS.getPlayerUnitType and DCS.getPlayerUnitType()
@@ -40,7 +50,8 @@ local function isSupportedAndEnabled()
 end
 
 local function ensureLayerCreated()
-	if layerCreated then return true end
+	if isLayerLoaded() then return true end
+	log.info("DataLink: input layer is not loaded, creating it")
 	local profiles = DCS.getInputProfiles and DCS.getInputProfiles()
 	local profile = profiles and profiles['DataLink']
 	if not profile or not profile.path then
@@ -52,7 +63,6 @@ local function ensureLayerCreated()
 		log.info("DataLink: failed to create input layer: " .. tostring(err))
 		return false
 	end
-	layerCreated = true
 	return true
 end
 
