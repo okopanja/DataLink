@@ -69,7 +69,7 @@ elements.PNT_KP_VEDUS_VEDOM =
     cycle = false,
     sound = {{SOUNDS_IDENTIFIERS.ROTARY_TURNED, SOUNDS_IDENTIFIERS.ROTARY_TURNED}},
 	animated = {true, true},
-	animation_speed = {4, 4},
+	animation_speed = {100, 100},
 }
 
 elements.PNT_PARA2_PARA1_GUIDANCE_GD_OTKL =
@@ -95,5 +95,5 @@ elements.PNT_PARA2_PARA1_GUIDANCE_GD_OTKL =
     cycle = false,
     sound = {{SOUNDS_IDENTIFIERS.ROTARY_TURNED, SOUNDS_IDENTIFIERS.ROTARY_TURNED}},
 	animated = {true, true},
-	animation_speed = {4, 4},
+	animation_speed = {100, 100},
 }

@@ -66,6 +66,7 @@ local function removeLayerFromStack()
 		end
 	end
 	if changed then
+		log.info("DataLink: removing input layer from stack: " .. table.concat(stack, " | "))
 		Input.setLayerStack(stack)
 	end
 end
@@ -93,6 +94,7 @@ local function addLayerToStackIfMissing()
 		return
 	end
 	table.insert(stack, aircraftLayerIndex, LAYER_NAME)
+	log.info("DataLink: adding input layer to stack: " .. table.concat(stack, " | "))
 	Input.setLayerStack(stack)
 end
 
