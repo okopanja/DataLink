@@ -78,6 +78,41 @@ local para2_para1_guidance_gd_otkl_position = PARA2_PARA1_GUIDANCE_GD_OTKL_POSIT
 
 print_message_to_user("DataLink debug: "..tostring(DEBUG))
 
+-- FC Clickable Cockpits Continued enables a per-aircraft option (see its entry.lua) and toggles click mode itself,
+-- so DataLink must not toggle it again. The option keeps its value when the whole plugin is disabled in the
+-- Mod Manager, so the plugin state in Config\pluginsEnabled.lua has to be checked as well.
+local FC_CLICKABLE_PLUGIN_ID = "FC Clickable Cockpits Continued"
+local FC_CLICKABLE_OPTIONS_ID = "FC CCC"
+local FC_CLICKABLE_OPTION_BY_AIRCRAFT = {
+	["Su-27"] = "SU27_enabled",
+	["Su-33"] = "SU33_enabled",
+	["J-11A"] = "J11_enabled",
+}
+
+local function is_plugin_enabled(plugin_id)
+	local chunk = loadfile(lfs.writedir().."Config\\pluginsEnabled.lua")
+	if not chunk then
+		return true
+	end
+	local env = {}
+	setfenv(chunk, env)
+	if not pcall(chunk) or type(env.pluginsEnabled) ~= "table" then
+		return true
+	end
+	return env.pluginsEnabled[plugin_id] ~= false
+end
+
+local function is_fc_clickable_enabled()
+	local option = FC_CLICKABLE_OPTION_BY_AIRCRAFT[aircraft_type]
+	if not option or not get_plugin_option_value then
+		return false
+	end
+	local plugin_enabled = is_plugin_enabled(FC_CLICKABLE_PLUGIN_ID)
+	local option_enabled = get_plugin_option_value(FC_CLICKABLE_OPTIONS_ID, option, "local") == true
+	log.info("DataLink: FC Clickable plugin enabled = "..tostring(plugin_enabled)..", "..option.." = "..tostring(option_enabled))
+	return plugin_enabled and option_enabled
+end
+
 function post_initialize()
 	print_message_to_user("DataLink: initialized")
 	-- Register all command IDs so the C++ routing layer delivers them to SetCommand.
@@ -108,8 +143,13 @@ function post_initialize()
 	for event_key, event_name in pairs(EVENTS) do
 		dev:listen_event(event_name)
 	end
-	-- Turn on cockpit click functionality
-	dispatch_action(nil,iCommandCockpitClickModeOnOff)
+	-- Turn on cockpit click functionality, unless FC Clickable Cockpits already does it for this aircraft
+	if is_fc_clickable_enabled() then
+		log.info("DataLink: FC Clickable Cockpits active for "..aircraft_type..", not toggling click mode")
+	else
+		log.info("DataLink: toggling click mode")
+		dispatch_action(nil,iCommandCockpitClickModeOnOff)
+	end
 
 	dev:performClickableAction(device_commands.KP_VEDUS_VEDOM, KP_VEDUS_VEDOM_POSITIONS.VEDOM.arg_value, true)
 	dev:performClickableAction(device_commands.PARA2_PARA1_GUIDANCE_GD_OTKL, PARA2_PARA1_GUIDANCE_GD_OTKL_POSITIONS.PARA2.arg_value, true)
