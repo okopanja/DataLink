@@ -19,21 +19,19 @@ devices["DATALINK"] = counter()
 -- Disabled plugins are skipped and do not take an index, so DataLink is then plugin index 1.
 local MAXIMUM_DEVICE_AMOUNT_IN_CONTEXT = 256
 
-local function is_ns430_enabled()
-	if lfs == nil or lfs.writedir == nil then
-		return true
-	end
-	local env = {}
-	local chunk = loadfile(lfs.writedir().."Config/pluginsEnabled.lua")
-	if chunk == nil then
-		return true
-	end
-	setfenv(chunk, env)
-	if not pcall(chunk) or type(env.pluginsEnabled) ~= "table" then
-		return true
-	end
-	return env.pluginsEnabled["NS430"] ~= false
+-- The Input profiles run devices.lua through dofile, where neither LockOn_Options nor "folder" is visible,
+-- so the plugin's install location (same as in Options/optionsDb.lua and gui_input_layer.lua) is used there.
+local scripts_path
+if LockOn_Options ~= nil then
+	scripts_path = LockOn_Options.script_path
+else
+	local lfs = lfs or require("lfs")
+	scripts_path = lfs.writedir()..[[Mods\tech\DataLink\Cockpit\Scripts\]]
 end
+local plugin_detection = dofile(scripts_path.."third_party_plugin_detection.lua")
 
-DATALINK_PLUGIN_INDEX = is_ns430_enabled() and 2 or 1
+DATALINK_PLUGIN_INDEX = plugin_detection.is_ns430_loaded() and 2 or 1
 DATALINK_INPUT_DEVICE_ID = MAXIMUM_DEVICE_AMOUNT_IN_CONTEXT * DATALINK_PLUGIN_INDEX + devices.DATALINK
+if log ~= nil and log.info ~= nil then
+	log.info("DataLink: plugin index = "..DATALINK_PLUGIN_INDEX..", input device id = "..DATALINK_INPUT_DEVICE_ID)
+end
