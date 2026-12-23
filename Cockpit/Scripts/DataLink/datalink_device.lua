@@ -1,8 +1,13 @@
 local lfs = require('lfs')
 dofile(LockOn_Options.script_path.."common.lua")
-dofile(LockOn_Options.script_path.."device_commands.lua")
+local datalink_commands = dofile(LockOn_Options.script_path.."device_commands.lua")
+local device_commands = datalink_commands.device_commands
+local Keys = datalink_commands.keys
+local data_link_command_first = datalink_commands.first_command
+local data_link_command_last = datalink_commands.last_command
 dofile(LockOn_Options.script_path..[[Datalink\definitions.lua]])
 dofile(LockOn_Options.script_path.."animation_defs.lua")
+local plugin_detection = dofile(LockOn_Options.script_path.."third_party_plugin_detection.lua")
 
 -- ======================================================================
 -- DataLink plugin – datalink_device.lua  (avLuaDevice backend)
@@ -68,9 +73,9 @@ local DEVICE_STATES = {
 }
 
 local device_state = DEVICE_STATES.NO_CONTACTS
-local sound_host = nil
-local sound_button_pressed = nil
-local sound_button_released = nils
+-- Inital value
+local kp_vedus_vedom_position = KP_VEDUS_VEDOM_POSITIONS.VEDOM.position
+local para2_para1_guidance_gd_otkl_position = PARA2_PARA1_GUIDANCE_GD_OTKL_POSITIONS.PARA2.position
 
 print_message_to_user("DataLink debug: "..tostring(DEBUG))
 
@@ -104,12 +109,17 @@ function post_initialize()
 	for event_key, event_name in pairs(EVENTS) do
 		dev:listen_event(event_name)
 	end
-	-- Turn on cockpit click functionality
-	dispatch_action(nil,iCommandCockpitClickModeOnOff)
-	sound_host = create_sound_host("COCKPIT_CLICKS","3D")
-	sound_button_pressed = sound_host:create_sound("Cockpit/button-pressed")
-	sound_button_released = sound_host:create_sound("Cockpit/button-released")
+	-- Turn on cockpit click functionality, unless FC Clickable Cockpits already does it for this aircraft
+	if plugin_detection.is_fc_clickable_enabled(aircraft_type) then
+		log.info("DataLink: FC Clickable Cockpits active for "..aircraft_type..", not toggling click mode")
+	else
+		log.info("DataLink: toggling click mode")
+		dispatch_action(nil,iCommandCockpitClickModeOnOff)
+	end
 
+	dev:performClickableAction(device_commands.KP_VEDUS_VEDOM, KP_VEDUS_VEDOM_POSITIONS.VEDOM.arg_value, true)
+	dev:performClickableAction(device_commands.PARA2_PARA1_GUIDANCE_GD_OTKL, PARA2_PARA1_GUIDANCE_GD_OTKL_POSITIONS.PARA2.arg_value, true)
+	log.info("DataLink: post_initialize complete. Initial positions: KP_VEDUS_VEDOM="..tostring(kp_vedus_vedom_position)..", PARA2_PARA1_GUIDANCE_GD_OTKL="..tostring(para2_para1_guidance_gd_otkl_position))
 	if DEBUG then
 		if DEBUG_DUMMY_TARGETS then
 			show_dummy_targets()
@@ -144,26 +154,6 @@ for i = 1, #ContactParameterNames do
     VISIBLE  = get_param_handle(ContactParameterNames[i].VISIBLE),
   }
 end
-local CockpitBtnPressAnimationParamHandles = {
-	[device_commands.TARGET_01] = get_param_handle(ANIMATION_PARAMS.BTN_TARGET_01),
-	[device_commands.TARGET_02] = get_param_handle(ANIMATION_PARAMS.BTN_TARGET_02),
-	[device_commands.TARGET_03] = get_param_handle(ANIMATION_PARAMS.BTN_TARGET_03),
-	[device_commands.TARGET_04] = get_param_handle(ANIMATION_PARAMS.BTN_TARGET_04),
-	[device_commands.TARGET_05] = get_param_handle(ANIMATION_PARAMS.BTN_TARGET_05),
-	[device_commands.TARGET_06] = get_param_handle(ANIMATION_PARAMS.BTN_TARGET_06),
-	[device_commands.TARGET_07] = get_param_handle(ANIMATION_PARAMS.BTN_TARGET_07),
-	[device_commands.TARGET_08] = get_param_handle(ANIMATION_PARAMS.BTN_TARGET_08),
-	[device_commands.TARGET_09] = get_param_handle(ANIMATION_PARAMS.BTN_TARGET_09),
-	[device_commands.TARGET_10] = get_param_handle(ANIMATION_PARAMS.BTN_TARGET_10),
-	[device_commands.VVOD] = get_param_handle(ANIMATION_PARAMS.BTN_VVOD),
-	[device_commands.SBROS] = get_param_handle(ANIMATION_PARAMS.BTN_SBROS),
-	[device_commands.FIGHTER_01] = get_param_handle(ANIMATION_PARAMS.BTN_FIGHTER_01),
-	[device_commands.FIGHTER_02] = get_param_handle(ANIMATION_PARAMS.BTN_FIGHTER_02),
-	[device_commands.FIGHTER_03] = get_param_handle(ANIMATION_PARAMS.BTN_FIGHTER_03),
-	[device_commands.FIGHTER_04] = get_param_handle(ANIMATION_PARAMS.BTN_FIGHTER_04),
-	[device_commands.FIGHTER_GROUP] = get_param_handle(ANIMATION_PARAMS.BTN_FIGHTER_GROUP),
-}
-
 local CockpitLightPressAnimationParamHandles = {
 	[device_commands.TARGET_01] = get_param_handle(LIGHT_ANIMATION_PARAMS.LIGHT_TARGET_01),
 	[device_commands.TARGET_02] = get_param_handle(LIGHT_ANIMATION_PARAMS.LIGHT_TARGET_02),
@@ -286,6 +276,7 @@ end
 -- Command processing of device
 
 function SetCommand(command, value)
+	log.info("DataLink: SetCommand: command="..tostring(command).." value="..tostring(value))
 	if command == iCommandPlaneZoomIn then
 		zoom_level = math.max(zoom_level - 1, 1)
 		update_contacts(received_contacts)
@@ -403,57 +394,10 @@ function SetCommand(command, value)
 	elseif command == DL_COMMAND_ID - 1 then
 		log.info("DataLink: received command 123559 with value "..tostring(value))
 		toggle_visibility_handle:set(toggle_visibility_handle:get() > 0.5 and 0.0 or 1.0)
-		-- me_script = [[
-		-- 	local r={}
-		-- 	for _,m in pairs(trigger.misc.getMarkPanels()) do 
-		-- 		r[#r+1]={time=timer.getTime(),coordinates=m.pos,text=m.text}
-		-- 	end
-		-- 	return #r, r
-		-- ]]
-		-- a, b = a_do_script(me_script)
-		-- log.info("DataLink: Markers: "..tostring(a))
-		-- log.info("DataLink: Markers: "..inspect(b))
 	elseif command >= data_link_command_first and command <= data_link_command_last then
-		if CockpitBtnPressAnimationParamHandles[command] ~= nil then
-			if value == 512.375 then
-				CockpitBtnPressAnimationParamHandles[command]:set(1.0)
-				if command >= device_commands.TARGET_01 and command <= device_commands.TARGET_10 then
-					CockpitLightPressAnimationParamHandles[command]:set(1.0 - CockpitLightPressAnimationParamHandles[command]:get(1.0))
-					for current_command = device_commands.TARGET_01, device_commands.TARGET_10 do
-						if current_command ~= command then
-							CockpitLightPressAnimationParamHandles[current_command]:set(0)
-						end
-					end
-				elseif command == device_commands.VVOD or command == device_commands.SBROS then
-					CockpitLightPressAnimationParamHandles[command]:set(1.0)
-					for current_command = device_commands.TARGET_01, device_commands.TARGET_10 do
-						CockpitLightPressAnimationParamHandles[current_command]:set(0)
-					end
-					for current_command = device_commands.FIGHTER_01, device_commands.FIGHTER_GROUP do
-						CockpitLightPressAnimationParamHandles[current_command]:set(0)
-					end
-				elseif command >= device_commands.FIGHTER_01 and command <= device_commands.FIGHTER_GROUP then
-					CockpitLightPressAnimationParamHandles[command]:set(1.0 - CockpitLightPressAnimationParamHandles[command]:get(1.0))
-					for current_command = device_commands.FIGHTER_01, device_commands.FIGHTER_GROUP do
-						if current_command ~= command then
-							CockpitLightPressAnimationParamHandles[current_command]:set(0)
-						end
-					end
-				end
-				sound_button_pressed:play_once()
-				-- sound_button_released:play_once()
-			else
-				CockpitBtnPressAnimationParamHandles[command]:set(0.0)
-				if command >= device_commands.TARGET_01 and command <= device_commands.TARGET_10 then
-					-- do nothing
-				elseif command == device_commands.VVOD or command == device_commands.SBROS then
-					CockpitLightPressAnimationParamHandles[command]:set(0)
-				elseif command >= device_commands.FIGHTER_01 and command <= device_commands.FIGHTER_GROUP then
-					-- do nothing
-				end
-				sound_button_released:play_once()
-			end
-		end
+		log.info("DataLink: trying to animate and sound for command "..tostring(command).." with value "..tostring(value))
+		print_message_to_user("DataLink: trying to animate and sound for command "..tostring(command).." with value "..tostring(value))
+		animate_datalink_controls(command, value)
 		handle_datalink_commands(command, value)
 	else
 		log.info("DataLink: received unhandled command "..tostring(command).." with value "..tostring(value))
@@ -466,6 +410,66 @@ function register_datalink_commands()
 	for id,command in pairs(device_commands) do
 		dev:listen_command(command)
 	end
+	for id,key in pairs(Keys) do
+		dev:listen_command(key)
+	end
+end
+
+function animate_datalink_controls(command, value)
+	-- Button press/release animation is handled by the clickable element
+	-- itself (see clickabledata.lua); this only toggles the associated
+	-- indicator light.
+	if CockpitLightPressAnimationParamHandles[command] ~= nil then
+		if value == 1.0 then
+			-- Light: toggle on press
+			if command >= device_commands.TARGET_01 and command <= device_commands.TARGET_10 then
+				-- togle light on/off
+				CockpitLightPressAnimationParamHandles[command]:set(1.0 - CockpitLightPressAnimationParamHandles[command]:get(1.0))
+				-- turn off all other target lights
+				for current_command = device_commands.TARGET_01, device_commands.TARGET_10 do
+					if current_command ~= command then
+						CockpitLightPressAnimationParamHandles[current_command]:set(0)
+					end
+				end
+			elseif command == device_commands.VVOD or command == device_commands.SBROS then
+				-- turn on VVOD or SBROS light
+				CockpitLightPressAnimationParamHandles[command]:set(1.0)
+				-- turn off all other target lights
+				for current_command = device_commands.TARGET_01, device_commands.TARGET_10 do
+					CockpitLightPressAnimationParamHandles[current_command]:set(0)
+				end
+				-- turn off all fighter lights, including group
+				for current_command = device_commands.FIGHTER_01, device_commands.FIGHTER_GROUP do
+					CockpitLightPressAnimationParamHandles[current_command]:set(0)
+				end
+			elseif command >= device_commands.FIGHTER_01 and command <= device_commands.FIGHTER_GROUP then
+				-- toggle fighter light on/off
+				CockpitLightPressAnimationParamHandles[command]:set(1.0 - CockpitLightPressAnimationParamHandles[command]:get(1.0))
+				-- turn off all other fighter lights, including group
+				for current_command = device_commands.FIGHTER_01, device_commands.FIGHTER_GROUP do
+					if current_command ~= command then
+						CockpitLightPressAnimationParamHandles[current_command]:set(0)
+					end
+				end
+			end
+			-- TODO: consider adding a light-on sound here (e.g. if asynchronous)
+		elseif value == 0 then
+			-- Light: release logic
+			if command >= device_commands.TARGET_01 and command <= device_commands.TARGET_10 then
+				-- do nothing, the light stays on
+			elseif command == device_commands.VVOD or command == device_commands.SBROS then
+				-- VVOD or SBROS always go off when released
+				CockpitLightPressAnimationParamHandles[command]:set(0)
+			elseif command >= device_commands.FIGHTER_01 and command <= device_commands.FIGHTER_GROUP then
+				-- do nothing, the light stays on
+			end
+			-- TODO: consider adding a light-off sound here (e.g. if asynchronous)
+		end
+	end	
+end
+
+local function normalized_position(value, last_position)
+	return math.max(0, math.min(math.floor(value * last_position + 0.5), last_position))
 end
 
 function handle_datalink_commands(command, value)
@@ -503,6 +507,55 @@ function handle_datalink_commands(command, value)
 		print_message_to_user("DataLink: received command FIGHTER_04 with value "..tostring(value))
 	elseif command == device_commands.FIGHTER_GROUP then
 		print_message_to_user("DataLink: received command FIGHTER_GROUP with value "..tostring(value))
+	elseif command == device_commands.KP_VEDUS_VEDOM then
+		log.info("DataLink: received command KP_VEDUS_VEDOM with value "..tostring(value))		
+		kp_vedus_vedom_position = normalized_position(value, KP_VEDUS_VEDOM_POSITIONS.VEDOM.position)
+		local position_name = lookup_enum_position(KP_VEDUS_VEDOM_POSITIONS, kp_vedus_vedom_position)
+		log.info("DataLink: received command KP_VEDUS_VEDOM, set to "..position_name.." with value "..tostring(value))
+		print_message_to_user("DataLink: received command KP_VEDUS_VEDOM, set to "..position_name.." with value "..tostring(value))
+	elseif command == device_commands.PARA2_PARA1_GUIDANCE_GD_OTKL then
+		para2_para1_guidance_gd_otkl_position = normalized_position(value, PARA2_PARA1_GUIDANCE_GD_OTKL_POSITIONS.OTKL.position)
+		local position_name = lookup_enum_position(PARA2_PARA1_GUIDANCE_GD_OTKL_POSITIONS, para2_para1_guidance_gd_otkl_position)
+		log.info("DataLink: received command PARA2_PARA1_GUIDANCE_GD_OTKL, set to "..position_name.." with value "..tostring(value))
+		print_message_to_user("DataLink: received command PARA2_PARA1_GUIDANCE_GD_OTKL, set to "..position_name.." with value "..tostring(value))
+	elseif command == device_commands.KP_VEDUS_VEDOM_CW then
+		print_message_to_user("DataLink: received command KP_VEDUS_VEDOM_CW with value "..tostring(value))
+		log.info("DataLink: KP_VEDUS_VEDOM position before CW command: "..tostring(kp_vedus_vedom_position))
+		kp_vedus_vedom_position = math.min(kp_vedus_vedom_position + 1, KP_VEDUS_VEDOM_POSITIONS.VEDOM.position)
+		local _, position = lookup_enum_position(KP_VEDUS_VEDOM_POSITIONS, kp_vedus_vedom_position)
+		dev:performClickableAction(device_commands.KP_VEDUS_VEDOM, position.arg_value, false)
+		log.info("DataLink: KP_VEDUS_VEDOM position after CW command: "..tostring(kp_vedus_vedom_position))
+	elseif command == device_commands.KP_VEDUS_VEDOM_CCW then
+		print_message_to_user("DataLink: received command KP_VEDUS_VEDOM_CCW with value "..tostring(value))
+		log.info("DataLink: KP_VEDUS_VEDOM position before CCW command: "..tostring(kp_vedus_vedom_position))
+		kp_vedus_vedom_position = math.max(kp_vedus_vedom_position - 1, KP_VEDUS_VEDOM_POSITIONS.KP.position)
+		local _, position = lookup_enum_position(KP_VEDUS_VEDOM_POSITIONS, kp_vedus_vedom_position)
+		dev:performClickableAction(device_commands.KP_VEDUS_VEDOM, position.arg_value, false)
+		log.info("DataLink: KP_VEDUS_VEDOM position after CCW command: "..tostring(kp_vedus_vedom_position))
+	elseif command == device_commands.PARA2_PARA1_GUIDANCE_GD_OTKL_CW then
+		print_message_to_user("DataLink: received command PARA2_PARA1_GUIDANCE_GD_OTKL_CW with value "..tostring(value))
+		para2_para1_guidance_gd_otkl_position = math.min(
+			para2_para1_guidance_gd_otkl_position + 1,
+			PARA2_PARA1_GUIDANCE_GD_OTKL_POSITIONS.OTKL.position
+		)
+		local _, position = lookup_enum_position(PARA2_PARA1_GUIDANCE_GD_OTKL_POSITIONS, para2_para1_guidance_gd_otkl_position)
+		dev:performClickableAction(
+			device_commands.PARA2_PARA1_GUIDANCE_GD_OTKL,
+			position.arg_value,
+			false
+		)
+	elseif command == device_commands.PARA2_PARA1_GUIDANCE_GD_OTKL_CCW then
+		print_message_to_user("DataLink: received command PARA2_PARA1_GUIDANCE_GD_OTKL_CCW with value "..tostring(value))
+		para2_para1_guidance_gd_otkl_position = math.max(
+			para2_para1_guidance_gd_otkl_position - 1,
+			PARA2_PARA1_GUIDANCE_GD_OTKL_POSITIONS.PARA2.position
+		)
+		local _, position = lookup_enum_position(PARA2_PARA1_GUIDANCE_GD_OTKL_POSITIONS, para2_para1_guidance_gd_otkl_position)
+		dev:performClickableAction(
+			device_commands.PARA2_PARA1_GUIDANCE_GD_OTKL,
+			position.arg_value,
+			false
+		)
 	end
 end
 

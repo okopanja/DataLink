@@ -25,6 +25,19 @@ end
 -- require options
 local Options = require('optionsEditor')
 
+-- AI SLOP starts here: I simply do not believe that setting obscure hook to pull and apply the input profile is the correct way.
+-- Wires the "Unit DataLink" input layer into the engine's Input subsystem.
+-- See gui_input_layer.lua for why this explicit step is necessary.
+do
+    local ok, err = pcall(dofile, lfs.writedir() .. [[Mods\tech\DataLink\Cockpit\Scripts\DataLink\gui_input_layer.lua]])
+    if not ok then
+        log.info("DataLink: failed to install GUI input layer hook: " .. tostring(err))
+    else
+        log.info("DataLink: GUI input layer hook installed successfully.")
+    end
+end
+-- AI SLOP ends here
+
 -- perform initial setup, or re-installation of hook if it is still configured in options
 if  (Options.getOption("plugins.DataLink.generalEnabled") == nil or Options.getOption("plugins.DataLink.generalEnabled")) and not lfs.attributes(lfs.writedir()..[[Scripts/Hooks/DataLink.lua]]) then
     log.info("DataLink: installing export hook.")
@@ -64,7 +77,7 @@ local function restartRequired(state)
     local handler = MsgWindow.question(message, _("APPLY CHANGES"), _('Restart Now'), _('Restart Later'))
     function handler:onChange(buttonText)
         if buttonText == _('Restart Now') then
-            optionsEditor.setOption("plugins.DataLink.generalEnabled", state)
+            Options.setOption("plugins.DataLink.generalEnabled", state)
             restartME()
         end
     end
