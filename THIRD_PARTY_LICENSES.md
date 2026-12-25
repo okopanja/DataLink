@@ -14,33 +14,32 @@ Notes: Original code was augmented by unmerged PR, which additionally got extend
 
 2. luasocket library  
 Locations:  
-  - [Scripts/Hooks/External/ssl/lua/socket/](Scripts/Hooks/External/ssl/lua/socket/)  
-  - [Scripts/Hooks/External/ssl/lua/socket.lua](Scripts/Hooks/External/ssl/lua/socket.lua)  
-  - [Scripts/Hooks/External/ssl/lua/ltn12.lua](Scripts/Hooks/External/ssl/lua/ltn12.lua)  
-  - [Scripts/Hooks/External/ssl/lua/mime.lua](Scripts/Hooks/External/ssl/lua/mime.lua)  
-  - [Scripts/Hooks/External/ssl/dll/socket/core.dll](Scripts/Hooks/External/ssl/dll/socket/core.dll)  
-  - [Scripts/Hooks/External/ssl/dll/mime/core.dll](Scripts/Hooks/External/ssl/dll/mime/core.dll)  
+  - [Scripts/Hooks/External/binaries/lua/socket/](Scripts/Hooks/External/binaries/lua/socket/)  
+  - [Scripts/Hooks/External/binaries/lua/socket.lua](Scripts/Hooks/External/binaries/lua/socket.lua)  
+  - [Scripts/Hooks/External/binaries/lua/ltn12.lua](Scripts/Hooks/External/binaries/lua/ltn12.lua)  
+  - [Scripts/Hooks/External/binaries/lua/mime.lua](Scripts/Hooks/External/binaries/lua/mime.lua)  
+  - [Scripts/Hooks/External/binaries/dll/socket/core.dll](Scripts/Hooks/External/binaries/dll/socket/core.dll)  
+  - [Scripts/Hooks/External/binaries/dll/mime/core.dll](Scripts/Hooks/External/binaries/dll/mime/core.dll)  
 Origin: [https://github.com/lunarmodules/luasocket](https://github.com/lunarmodules/luasocket)
 Version: 3.1.0-1  
 License: [https://github.com/lunarmodules/luasocket/blob/master/LICENSE](https://github.com/lunarmodules/luasocket/blob/master/LICENSE)
 
 3. luasec library  
 Locations:  
-  - [Scripts/Hooks/External/ssl/lua/ssl.lua](Scripts/Hooks/External/ssl/lua/ssl.lua)  
-  - [Scripts/Hooks/External/ssl/lua/ssl/](Scripts/Hooks/External/ssl/lua/ssl/)  
-  - [Scripts/Hooks/External/ssl/dll/ssl.dll](Scripts/Hooks/External/ssl/dll/ssl.dll)  
+  - [Scripts/Hooks/External/binaries/lua/ssl.lua](Scripts/Hooks/External/binaries/lua/ssl.lua)  
+  - [Scripts/Hooks/External/binaries/lua/ssl/](Scripts/Hooks/External/binaries/lua/ssl/)  
+  - [Scripts/Hooks/External/binaries/dll/ssl.dll](Scripts/Hooks/External/binaries/dll/ssl.dll)  
 Origin: [https://github.com/lunarmodules/luasec](https://github.com/lunarmodules/luasec)
 Version: 1.3.2  
 License: [https://github.com/lunarmodules/luasec/blob/master/LICENSE](https://github.com/lunarmodules/luasec/blob/master/LICENSE)
 
 4. OpenSSL library for Windows
 Locations:
-  - [Scripts/Hooks/External/ssl/dll/libssl-4-x64.dll](Scripts/Hooks/External/ssl/dll/libssl-4-x64.dll)
-  - [Scripts/Hooks/External/ssl/dll/libssl-4-x64.dll](Scripts/Hooks/External/ssl/dll/libcrypto-4-x64.dll)
+  - [Scripts/Hooks/External/binaries/dll/ssl.dll](Scripts/Hooks/External/binaries/dll/ssl.dll) (statically linked)
 Origin:
   - [https://github.com/openssl/installer/releases/tag/testing_release](https://github.com/openssl/installer/releases/tag/testing_release)
   - [https://github.com/openssl/openssl](https://github.com/openssl/openssl)
-Version: 4.0.1
+Version: 4.1.1
 License: [https://github.com/openssl/openssl/blob/master/LICENSE.txt](https://github.com/openssl/openssl/blob/master/LICENSE.txt)
 
 5. Lua uuid library  
