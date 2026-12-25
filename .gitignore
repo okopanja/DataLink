@@ -3,3 +3,6 @@ Cockpit/Scripts/inspect.lua
 # Scripts/Hooks/Utils
 # temporarily excluded
 Scripts/Hooks/DCSContactSource.lua
+
+# downloaded by download-binaries.ps1
+/Scripts/Hooks/External/binaries/
