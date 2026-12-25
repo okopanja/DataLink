@@ -19,7 +19,7 @@ permissions:
 
 env:
   LUA_VERSION: '5.1.5'
-  OPENSSL_RELEASE_TAG: 'publish/4.1.0-1'
+  OPENSSL_RELEASE_TAG: 'publish/4.1.1-2'
 
 jobs:
   build:
