@@ -3,7 +3,7 @@
     Downloads a dcs-lua-bundle release and extracts it to Scripts\Hooks\External\binaries.
 .DESCRIPTION
     The existing binaries folder is replaced. Close DCS first, as it locks the loaded DLLs.
-.PARAMETER KeepArchiveIn
+.PARAMETER ArchivePath
     Directory that receives a copy of the downloaded zip, e.g. to verify its attestation.
 .EXAMPLE
     .\download-binaries.ps1
@@ -15,7 +15,7 @@ param(
     [ValidatePattern('^v\d+\.\d+\.\d+$')]
     [string]$Version = 'v0.1.4',
 
-    [string]$KeepArchiveIn
+    [string]$ArchivePath
 )
 
 $ErrorActionPreference = 'Stop'
@@ -32,9 +32,9 @@ try {
     $extracted = Join-Path $temp 'binaries'
     Write-Host "Downloading $url"
     Invoke-WebRequest -Uri $url -OutFile $archive -UseBasicParsing
-    if ($KeepArchiveIn) {
-        New-Item -ItemType Directory -Path $KeepArchiveIn -Force | Out-Null
-        Copy-Item -LiteralPath $archive -Destination $KeepArchiveIn
+    if ($ArchivePath) {
+        New-Item -ItemType Directory -Path $ArchivePath -Force | Out-Null
+        Copy-Item -LiteralPath $archive -Destination $ArchivePath
     }
     Expand-Archive -LiteralPath $archive -DestinationPath $extracted
 
