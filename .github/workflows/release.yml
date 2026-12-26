@@ -16,7 +16,24 @@ jobs:
           path: source
       - name: Download Lua binaries
         shell: pwsh
-        run: ./source/download-binaries.ps1
+        run: ./source/download-binaries.ps1 -KeepArchiveIn bundle
+      - name: Verify bundle attestation
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          shopt -s nullglob
+          bundles=(bundle/dcs-lua-bundle-*-windows-x64.zip)
+          if [ ${#bundles[@]} -ne 1 ]; then
+            echo "::error::Expected one bundle, found ${#bundles[@]}"
+            exit 1
+          fi
+          version=${bundles[0]#bundle/dcs-lua-bundle-}
+          version=${version%-windows-x64.zip}
+          gh attestation verify "${bundles[0]}" \
+            --repo okopanja/dcs-lua-bundle \
+            --signer-workflow okopanja/dcs-lua-bundle/.github/workflows/release.yml \
+            --source-ref "refs/tags/v$version"
       - name: Prepare versions for ZIP file 
         uses: actions/github-script@v9
         id: set_version
