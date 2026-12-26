@@ -13,7 +13,7 @@
 [CmdletBinding()]
 param(
     [ValidatePattern('^v\d+\.\d+\.\d+$')]
-    [string]$Version = 'v0.1.4',
+    [string]$Version = 'v0.1.5',
 
     [string]$ArchivePath
 )
