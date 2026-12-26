@@ -3,4 +3,5 @@ Cockpit/Scripts/dumps
 # Scripts/Hooks/Utils
 # temporarily excluded
 Scripts/Hooks/DCSContactSource.lua
+/Scripts/Hooks/External/binaries/
 *.blend1

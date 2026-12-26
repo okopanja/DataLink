@@ -9,13 +9,35 @@ jobs:
     permissions: 
       contents: write
       packages: write
+      id-token: write
+      attestations: write
     steps:
       - uses: actions/checkout@v7
         with:
           lfs: true
           path: source
-      - name: Prepare versions for EXE file 
-        uses: actions/github-script@v6
+      - name: Download Lua binaries
+        shell: pwsh
+        run: ./source/download-binaries.ps1 -ArchivePath bundle
+      - name: Verify bundle attestation
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          shopt -s nullglob
+          bundles=(bundle/dcs-lua-bundle-*-windows-x64.zip)
+          if [ ${#bundles[@]} -ne 1 ]; then
+            echo "::error::Expected one bundle, found ${#bundles[@]}"
+            exit 1
+          fi
+          version=${bundles[0]#bundle/dcs-lua-bundle-}
+          version=${version%-windows-x64.zip}
+          gh attestation verify "${bundles[0]}" \
+            --repo okopanja/dcs-lua-bundle \
+            --signer-workflow okopanja/dcs-lua-bundle/.github/workflows/release.yml \
+            --source-ref "refs/tags/v$version"
+      - name: Prepare versions for ZIP file 
+        uses: actions/github-script@v9
         id: set_version
         with:
           script: |
@@ -47,6 +69,11 @@ jobs:
           # create a zip archive of the release package directory
           zip -9 -r DataLink-${{steps.set_version.outputs.tag-no-v}}.zip DataLink
         if: startsWith(github.ref, 'refs/tags/')            
+      - name: Generate release attestation
+        uses: actions/attest@v4
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          subject-path: DataLink-${{steps.set_version.outputs.tag-no-v}}.zip
       - name: Create release and upload asset
         uses: softprops/action-gh-release@v3
         if: startsWith(github.ref, 'refs/tags/')
