@@ -9,6 +9,8 @@ jobs:
     permissions: 
       contents: write
       packages: write
+      id-token: write
+      attestations: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -67,6 +69,11 @@ jobs:
           # create a zip archive of the release package directory
           zip -9 -r DataLink-${{steps.set_version.outputs.tag-no-v}}.zip DataLink
         if: startsWith(github.ref, 'refs/tags/')            
+      - name: Generate release attestation
+        uses: actions/attest@v4
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          subject-path: DataLink-${{steps.set_version.outputs.tag-no-v}}.zip
       - name: Create release and upload asset
         uses: softprops/action-gh-release@v3
         if: startsWith(github.ref, 'refs/tags/')

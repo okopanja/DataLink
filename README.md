@@ -29,6 +29,14 @@ Technical users and server owners, please read [Data Link Design](https://github
 - DCS World (Stable or Open Beta)
 - One or more of the supported aircraft modules
 
+### Verify the download (optional)
+
+Releases newer than v1.1.4 carry a build provenance attestation, which shows that the zip file was built by this repository's release workflow. To check it, install the [GitHub CLI](https://cli.github.com/), sign in with `gh auth login`, and run the following, replacing `<version>` in both places (for example `1.2.0`):
+
+```
+gh attestation verify DataLink-<version>.zip --repo okopanja/DataLink --signer-workflow okopanja/DataLink/.github/workflows/release.yml --source-ref refs/tags/v<version>
+```
+
 ### Installation Steps
 
 1. **Locate your DCS Saved Games folder:**
