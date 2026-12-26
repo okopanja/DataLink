@@ -9,7 +9,7 @@ declare_plugin("DataLink", {
 	version      = VERSION_INFO.version,
 	state        = "installed",
 	info         = _("DataLink overlay panel for Flanker cockpit.\nDisplays a configurable overlay positioned over the cockpit centre display."),
-	load_immediate = true,
+	load_immediately = true,
 	Skins	=
 	{
 		{
@@ -26,13 +26,17 @@ declare_plugin("DataLink", {
 				CLSID		= "{DataLink options}"
 			},
 		},
-
-}
+	InputProfiles =
+		{
+			["DataLink"]     = current_mod_path .. '/Input',
+		},		
+	}
 )
 
 local path = current_mod_path..'/Cockpit/Scripts/'
 
 mount_vfs_model_path(current_mod_path.."/Cockpit/Shape")
+mount_vfs_sound_path(current_mod_path.."/Sounds")
 
 --  Each entry enables the plugin unconditionally for that aircraft type.
 --  Add more types here as needed.
