@@ -21,7 +21,7 @@ local ScriptedEWRContactSource = require("ScriptedEWRContactSource")
 local RadarContactSource = require("RadarContactSource")
 local DataLinkTransiever = require("DataLinkTransiever")
 local DataLinkDeviceConnector = require("DataLinkDeviceConnector")
-local ContactProcessor = require("ContactProcessor")
+-- local ContactProcessor = require("ContactProcessor")
 
 -- used to interact with DataLink device
 local dataLinkDeviceConnector = DataLinkDeviceConnector:new()
@@ -34,20 +34,20 @@ local ewrContactSource = ScriptedEWRContactSource:new()
 -- Used to receive contacts from radar
 local radarContactSource = RadarContactSource:new()
 -- Used for processing of contacts (e.g., filtering, merging, and prioritizing)
-local contactProcessor = ContactProcessor:new()
+-- local contactProcessor = ContactProcessor:new()
 
-contactProcessor:setDataLinkConnector(dataLinkDeviceConnector)
-contactProcessor:setDataLinkTransiever(dataLinkTransiever)
-contactProcessor:setRadarContactSource(radarContactSource)
+-- contactProcessor:setDataLinkConnector(dataLinkDeviceConnector)
+-- contactProcessor:setDataLinkTransiever(dataLinkTransiever)
+-- contactProcessor:setRadarContactSource(radarContactSource)
 
-ewrContactSource:addEventHandler(ewrContactSource.EventTypes.ContactsReceived, contactProcessor, contactProcessor.onEWRContactsUpdate)
-dataLinkTransiever:addEventHandler(dataLinkTransiever.EventTypes.ContactsReceived, contactProcessor, contactProcessor.onFigherToFighterContactsUpdate)
-radarContactSource:addEventHandler(radarContactSource.EventTypes.ContactsReceived, contactProcessor, contactProcessor.onRadarContactsUpdate)
+-- ewrContactSource:addEventHandler(ewrContactSource.EventTypes.ContactsReceived, contactProcessor, contactProcessor.onEWRContactsUpdate)
+-- dataLinkTransiever:addEventHandler(dataLinkTransiever.EventTypes.ContactsReceived, contactProcessor, contactProcessor.onFigherToFighterContactsUpdate)
+-- radarContactSource:addEventHandler(radarContactSource.EventTypes.ContactsReceived, contactProcessor, contactProcessor.onRadarContactsUpdate)
 
 dataLinkDeviceConnector:initialize()
 ewrContactSource:initialize()
 radarContactSource:initialize()
 dataLinkTransiever:initialize()
-contactProcessor:initialize()
+-- contactProcessor:initialize()
 
 log.info("DataLink MOD export hook initialization completed.")

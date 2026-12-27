@@ -155,8 +155,8 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram id="Me9EP2x9kwhxk1StqMVe" name="Page-2">
-    <mxGraphModel dx="1595" dy="2659" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+  <diagram id="Me9EP2x9kwhxk1StqMVe" name="Old vs New">
+    <mxGraphModel dx="1212" dy="2285" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -360,6 +360,15 @@
             <mxPoint x="280.0099999999999" y="230.00199999999987" as="targetPoint" />
           </mxGeometry>
         </mxCell>
+        <mxCell id="U9DIEPaY0BH_ZSo0aRBk-1" parent="NXeJfXxMt84IPAS_JI5u-73" style="rounded=0;whiteSpace=wrap;html=1;" value="Input Slots" vertex="1">
+          <mxGeometry height="30" width="100" x="215" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="U9DIEPaY0BH_ZSo0aRBk-3" parent="NXeJfXxMt84IPAS_JI5u-73" style="html=1;shadow=0;dashed=0;align=center;verticalAlign=middle;shape=mxgraph.arrows2.uTurnArrow;dy=11;arrowHead=43;dx2=25;rotation=270;" value="" vertex="1">
+          <mxGeometry height="100" width="60" x="235" y="143.57" as="geometry" />
+        </mxCell>
+        <mxCell id="DkncRCPm8roDWud1TlYw-1" parent="NXeJfXxMt84IPAS_JI5u-73" style="rounded=0;whiteSpace=wrap;html=1;" value="Output Slots" vertex="1">
+          <mxGeometry height="30" width="100" x="340" y="115" as="geometry" />
+        </mxCell>
         <mxCell id="NXeJfXxMt84IPAS_JI5u-80" parent="NXeJfXxMt84IPAS_JI5u-57" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#a20025;fontColor=#ffffff;strokeColor=#6F0000;" value="DCS Export (LoGet...)" vertex="1">
           <mxGeometry height="38" width="170" x="140" y="80" as="geometry" />
         </mxCell>
@@ -398,6 +407,9 @@
         </mxCell>
         <mxCell id="NXeJfXxMt84IPAS_JI5u-97" edge="1" parent="NXeJfXxMt84IPAS_JI5u-57" source="NXeJfXxMt84IPAS_JI5u-61" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="NXeJfXxMt84IPAS_JI5u-90">
           <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="U9DIEPaY0BH_ZSo0aRBk-2" parent="NXeJfXxMt84IPAS_JI5u-57" style="rounded=0;whiteSpace=wrap;html=1;" value="Displayed Slots" vertex="1">
+          <mxGeometry height="30" width="100" x="890" y="110" as="geometry" />
         </mxCell>
         <mxCell id="NXeJfXxMt84IPAS_JI5u-98" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=24;" value="Export Hook Centric" vertex="1">
           <mxGeometry height="30" width="250" x="50" y="-1080" as="geometry" />

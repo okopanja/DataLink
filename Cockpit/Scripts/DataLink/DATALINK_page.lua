@@ -181,7 +181,7 @@
 		local enemy_tail_y      = math.cos(math.rad(30)) * CONTACT_TAIL_LEN
 		local clip_relation = h_clip_relations.COMPARE  -- all contact elements are clipped by the parent (ownship) rectangle
 
-		log.info("Creating contact: " .. contact_parameters.NAME)
+		log.debug("Creating contact: " .. contact_parameters.NAME)
 		-- 1. Bearing rotation - created as ceSimple (not visible)
 		local brg            = CreateElement "ceSimple"
 		brg.name			 = contact_parameters.NAME .. "_brg"
@@ -199,7 +199,7 @@
 			{"rotate_using_parameter", 2, DEG2RAD},  -- rotate element by ownship true heading, so that contacts is displayed correctly on the screen
 		}
 		Add(brg)
-		log.info("Created bearing rotator for contact: " .. contact_parameters.NAME)
+		log.debug("Created bearing rotator for contact: " .. contact_parameters.NAME)
 
 		-- 2. Range arm - moves the contact along the bearing line by RANGE
 		-- RANGE is pre-scaled by the device (contact.RANGE / ZoomLevels[zoom_level]),
@@ -215,7 +215,7 @@
 		}
 		rng.controllers      = {{"move_up_down_using_parameter", 0, KM2PAN}} -- move along the bearing and scale km to panel units
 		Add(rng)
-		log.info("Created range arm for contact: " .. contact_parameters.NAME)
+		log.debug("Created range arm for contact: " .. contact_parameters.NAME)
 
 		-- 3. Heading rotation of the contact itself
 		local sym            = CreateElement "ceSimple"
@@ -232,7 +232,7 @@
 			{"rotate_using_parameter", 1, -DEG2RAD},  -- −heading (applies heading)
 		}
 		Add(sym)
-		log.info("Created heading rotator for contact: " .. contact_parameters.NAME)
+		log.debug("Created heading rotator for contact: " .. contact_parameters.NAME)
 
 		-- TODO: objects 5 and 6 should be refactored and merged into a single object.
 		-- 5. Speed bar - ceSimpleLineObject; point 0 fixed, point 1 is fixed.
@@ -249,7 +249,7 @@
 		-- min_spd_line.element_params  = {contact_parameters["SPEED"]}
 		-- min_spd_line.controllers     = {{"line_object_set_point_using_parameters", 1, 0, 0, 0, SPD2PAN}}
 		Add(min_spd_line)
-		log.info("Created minimum speed bar for contact: " .. contact_parameters.NAME)
+		log.debug("Created minimum speed bar for contact: " .. contact_parameters.NAME)
 
 		-- 6. Speed bar - ceSimpleLineObject; point 0 fixed, point 1 scaled by SPEED parameter. The line is drawn along own heading.
 		local spd_line           = CreateElement "ceSimpleLineObject"
@@ -274,7 +274,7 @@
 			-- {"change_color_when_parameter_equal_to_number", 1, 4, normalized_coalition_color_filters.HOSTILE[1], normalized_coalition_color_filters.HOSTILE[2], normalized_coalition_color_filters.HOSTILE[3]}
 		}
 		Add(spd_line)
-		log.info("Created speed bar for contact: " .. contact_parameters.NAME)
+		log.debug("Created speed bar for contact: " .. contact_parameters.NAME)
 
 		-- 7. Altitude minimal bar
 		local min_alt_line              = CreateElement "ceSimpleLineObject"
@@ -288,7 +288,7 @@
 		min_alt_line.h_clip_relation    = clip_relation
 		min_alt_line.level              = level
 		Add(min_alt_line)
-		log.info("Created minimum altitude bar for contact: " .. contact_parameters.NAME)
+		log.debug("Created minimum altitude bar for contact: " .. contact_parameters.NAME)
 
 		-- 8. Altitude bar
 		local alt_line              = CreateElement "ceSimpleLineObject"
@@ -307,7 +307,7 @@
 			{"line_object_set_point_using_parameters", 1, 0, 0, -ALT2PAN, 0}
 		}
 		Add(alt_line)
-		log.info("Created altitude bar for contact: " .. contact_parameters.NAME)
+		log.debug("Created altitude bar for contact: " .. contact_parameters.NAME)
 
 		-- 9. Fins - fixed tail lines at +-30° toward rear of contact
 
@@ -332,7 +332,7 @@
 		enemy_fin_l.h_clip_relation    = clip_relation
 		enemy_fin_l.level              = level
 		Add(enemy_fin_l)
-		log.info("Created left fin for enemy contact: " .. contact_parameters.NAME)
+		log.debug("Created left fin for enemy contact: " .. contact_parameters.NAME)
 
 		local enemy_fin_r          = CreateElement "ceSimpleLineObject"
 		enemy_fin_r.name               = contact_parameters.NAME .. "_enemy_fin_r"
@@ -345,7 +345,7 @@
 		enemy_fin_r.h_clip_relation    = clip_relation
 		enemy_fin_r.level              = level
 		Add(enemy_fin_r)
-		log.info("Created right fin for enemy contact: " .. contact_parameters.NAME)
+		log.debug("Created right fin for enemy contact: " .. contact_parameters.NAME)
 
 		-- 10. Friendly circle
 		local friendly_circle          = CreateElement "ceCircle"
@@ -360,7 +360,7 @@
 		friendly_circle.element_params     = {contact_parameters.IFF}
 		friendly_circle.controllers        = {{"parameter_in_range", 0, -0.5, 3.5}}
 		Add(friendly_circle)
-		log.info("Created friendly circle for contact: " .. contact_parameters.NAME)
+		log.debug("Created friendly circle for contact: " .. contact_parameters.NAME)
 
 		local TEXT_INDICATOR_SIZE_HEIGHT = 0.003365
 		local TEXT_INDICATOR_SIZE_WIDTH = 0.002333
@@ -388,7 +388,7 @@
 			{"rotate_using_parameter", 2, DEG2RAD},  -- heading (applies heading)
 		}
 		Add(target_donor_number)
-		log.info("Created target donor number for contact: " .. contact_parameters.NAME)
+		log.debug("Created target donor number for contact: " .. contact_parameters.NAME)
 
 		-- 12. Target attacker number (wingman number engaging the target)
 		local target_attacker_number = CreateElement "ceStringPoly"
@@ -413,7 +413,7 @@
 			{"rotate_using_parameter", 2, DEG2RAD},  -- heading (applies heading)
 		}
 		Add(target_attacker_number)
-		log.info("Created target attacker number for contact: " .. contact_parameters.NAME)
+		log.debug("Created target attacker number for contact: " .. contact_parameters.NAME)
 
 		-- 13. Target number (the number assigned to the target by own SUV-27)
 		-- if the contact is ownship or wingman, the number represents the aircraft's assigned number
@@ -440,7 +440,7 @@
 			{"rotate_using_parameter", 2, DEG2RAD},  -- heading (applies heading)
 		}
 		Add(target_number)
-		log.info("Created target number for contact: " .. contact_parameters.NAME)
+		log.debug("Created target number for contact: " .. contact_parameters.NAME)
 
 		return brg
 	end

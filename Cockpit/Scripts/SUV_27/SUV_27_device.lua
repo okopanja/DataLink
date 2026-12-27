@@ -1,5 +1,7 @@
 dofile(LockOn_Options.script_path.."common.lua")
 dofile(LockOn_Options.script_path.."devices.lua")
+dofile(LockOn_Options.script_path.."K_DlAE/K_DlAE_data_interface.lua")
+dofile(LockOn_Options.script_path.."SEI_31/SEI_31_data_interface.lua")
 
 -- Device script for the SUV_27 device in the DataLink plugin.
 local UPDATE_INTERVAL = 0.1

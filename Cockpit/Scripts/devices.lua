@@ -13,6 +13,7 @@ end
 devices = {}
 devices["DATALINK"] = counter()
 devices["SUV_27"] = counter()
+devices["SEI_31"] = counter()
 devices["K_DlAE"] = counter()
 
 -- Input profiles address plugin devices as 256 * plugin_index + local device index

@@ -30,7 +30,7 @@ function Tools:determine_coalition_and_country()
 			log.info("  Country: " .. tostring(country_data.name))
 			if country_data.plane then
 				for _, group in ipairs(country_data.plane.group) do
-					self:scan_group(group, coalition, country_data)
+					self:scan_group(group, coalition, country_data, x, alt, z, results)
 				end
 			end
 		end
@@ -54,7 +54,7 @@ function Tools:assemble_fallback_result()
 	return tacticalDynamicSpawnCoalition, "Unknown", -1
 end
 
-function Tools:scan_group(group, coalition, country_data)
+function Tools:scan_group(group, coalition, country_data, x, alt, z, results)
 	-- skip dynamically spawned groups
 	if group.dynSpawnTemplate == false then
 		log.info("    Group: " .. tostring(group.groupId))
@@ -75,17 +75,15 @@ function Tools:scan_group(group, coalition, country_data)
 						country = country_data.name,
 						country_id = country_data.id,									
 					}
-					-- if the result has distance less than any previous result, insert it into the results table
-					if #results == 0 then
-						results[#results + 1] = result
-					else
-						for pos, current_result in ipairs(results) do
-							if result.distance < current_result.distance then
-								table.insert(results, pos, result)
-								break
-							end
+					-- keep results sorted by distance, closest first
+					local insert_pos = #results + 1
+					for pos, current_result in ipairs(results) do
+						if result.distance < current_result.distance then
+							insert_pos = pos
+							break
 						end
 					end
+					table.insert(results, insert_pos, result)
 				end
 			end
 		end

@@ -11,11 +11,10 @@ local data_link_command_last = datalink_commands.last_command
 dofile(LockOn_Options.script_path..[[Datalink\definitions.lua]])
 dofile(LockOn_Options.script_path.."animation_defs.lua")
 local plugin_detection = dofile(LockOn_Options.script_path.."third_party_plugin_detection.lua")
-local ContactProcessor = require("ContactProcessor")
+local contactProcessor = require("ContactProcessor")
 
 local suv27 = dofile(LockOn_Options.script_path.."DataLink/SUV27.lua")
 
-local suv27 = dofile(LockOn_Options.script_path.."DataLink/SUV27.lua")
 
 -- ======================================================================
 -- DataLink plugin – datalink_device.lua  (avLuaDevice backend)
@@ -89,6 +88,7 @@ print_message_to_user("DataLink debug: "..tostring(DEBUG))
 
 function post_initialize()
 	print_message_to_user("DataLink: initialized")
+	contactProcessor:initialize()
 	-- Register all command IDs so the C++ routing layer delivers them to SetCommand.
 	-- Without listen_command(), SetCommand() is never called and pushes are silently dropped.
 	dev:listen_command(DL_COMMAND_ID)
