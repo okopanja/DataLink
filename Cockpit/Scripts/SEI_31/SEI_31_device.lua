@@ -15,6 +15,9 @@ print_message_to_user("DataLink: SEI-31 device loaded for "..aircraft_type)
 function post_initialize()
 end
 
+function SetCommand(command, value)
+end
+
 function update()
 end
 

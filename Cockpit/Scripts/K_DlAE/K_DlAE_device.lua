@@ -1,5 +1,6 @@
 dofile(LockOn_Options.script_path.."common.lua")
 dofile(LockOn_Options.script_path.."devices.lua")
+
 local binaries_path = LockOn_Options.script_path .. [[..\..\Scripts\Hooks\External\binaries\]]
 local lua_path = binaries_path .. [[lua\?.lua]]
 local dll_path = binaries_path .. [[dll\?.dll]]

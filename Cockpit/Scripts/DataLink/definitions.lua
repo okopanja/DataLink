@@ -123,19 +123,4 @@ for k, v in pairs(ContactParameterNames[1]) do
 	TRANSMITTED_CONTACT_PARAMETER_COUNT = TRANSMITTED_CONTACT_PARAMETER_COUNT + 1
 end
 
-SEI_31_CONTACT_PARAMETERS_NAMES = {}
-for i = 1, MAX_CONTACTS do
-  SEI_31_CONTACT_PARAMETERS_NAMES[i] = {
-    NAME     = string.format("SEI_31_CONTACT_%02d", i),
-    BEARING  = string.format("SEI_31_CONTACT_%02d_BEARING", i),
-    RANGE    = string.format("SEI_31_CONTACT_%02d_RANGE", i),
-    ALTITUDE = string.format("SEI_31_CONTACT_%02d_ALTITUDE", i),
-    SPEED    = string.format("SEI_31_CONTACT_%02d_SPEED", i),
-    HEADING  = string.format("SEI_31_CONTACT_%02d_HEADING", i),
-    IFF      = string.format("SEI_31_CONTACT_%02d_IFF", i),
-    TARGET_DONOR = string.format("SEI_31_CONTACT_%02d_TARGET_DONOR", i),
-    TARGET_ATTACKER = string.format("SEI_31_CONTACT_%02d_TARGET_ATTACKER", i),
-    TARGET_NUMBER = string.format("SEI_31_CONTACT_%02d_TARGET_NUMBER", i),
-    VISIBLE  = string.format("SEI_31_CONTACT_%02d_VISIBLE", i),
-  }
-end
+
