@@ -44,7 +44,21 @@ creators[devices.DATALINK] = {
 	LockOn_Options.script_path.."DataLink/datalink_device.lua",
 	{}
 }
-
+creators[devices.SUV_27] = {
+	"avLuaDevice",
+	LockOn_Options.script_path.."SUV_27/SUV_27_device.lua",
+	{devices.K_DlAE, devices.SEI_31}
+}
+creators[devices.K_DlAE] = {
+	"avLuaDevice",
+	LockOn_Options.script_path.."K_DlAE/K_DlAE_device.lua",
+	{devices.SUV_27}
+}
+creators[devices.SEI_31] = {
+	"avLuaDevice",
+	LockOn_Options.script_path.."SEI_31/SEI_31_device.lua",
+	{}
+}
 -- Crete the indicator
 -- ccIndicator is a built-in DCS class. No custom binary required.
 -- The init file controls viewport position; the page file draws content.
