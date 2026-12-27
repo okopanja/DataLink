@@ -24,8 +24,8 @@ end
 function Logger:initialize(log_filename)
   if self.fp == nil then
     if DCS == nil then
-      -- if not in Hook Export environment, change log file extension to .Cockpit.Log
-      log_filename = log_filename:gsub("%.log$", ".Cockpit.Log")
+      -- if not in Hook Export environment, change log file extension to .Cockpit.log
+      log_filename = log_filename:gsub("%.log$", ".Cockpit.log")
     end
     self.filename = lfs.writedir()..[[Logs\]]..log_filename
     log.info("Opening log file: "..self.filename)
