@@ -1,6 +1,5 @@
 local Logging = require("Utils.Logging").new("DataLink.log")
 local Contact = require("Contact")
-local net = require("net")
 local UnitData = require("UnitData")
 local DCSTimer = require("DCSTimer")
 local GlobalData = {}
@@ -35,8 +34,13 @@ function GlobalData:updateServerExportSettings()
     if elapsed then
         Logging:info("GlobalData: updating server export settings.")
         self.lastServerExportUpdate:reset()
-        self.sensor_export_allowed = Export.LoIsSensorExportAllowed()
-        self.ownship_export_allowed = Export.LoIsOwnshipExportAllowed()
+        if Export then
+            self.sensor_export_allowed = Export.LoIsSensorExportAllowed()
+            self.ownship_export_allowed = Export.LoIsOwnshipExportAllowed()
+        else
+            self.sensor_export_allowed = false
+            self.ownship_export_allowed = false
+        end
         -- TODO: considere this DCS bug, nothing is wrong with this code.
         -- DCS client which hosts the server will return result of LoIsOwnshipExportAllowed as true even if ownship was disabled.
         -- Undesired side effect is that server keeps sending own location, but clients do not make attempts to read so.
