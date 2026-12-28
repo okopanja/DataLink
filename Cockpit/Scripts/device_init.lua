@@ -44,12 +44,20 @@ creators[devices.DATALINK] = {
 	LockOn_Options.script_path.."DataLink/datalink_device.lua",
 	{}
 }
--- The N001-56B device owns the physical buttons/rotaries for target, fighter,
--- VVOD, SBROS, KP/VEDUS/VEDOM and PARA2/PARA1/GD/OTKL controls. It handles those
--- commands itself (see N001_56B_device.lua) and draws its own panel page.
+-- The N001-56B device owns the physical buttons for target, fighter,
+-- VVOD and SBROS controls. It handles those commands itself
+-- (see N001_56B_device.lua) and draws its own panel page.
 creators[devices.N001_56B] = {
 	"avLuaDevice",
 	LockOn_Options.script_path.."N001_56B/N001_56B_device.lua",
+	{}
+}
+-- The SpecComm_PVD device owns the KP/VEDUS/VEDOM and PARA2/PARA1/GUIDANCE/GD/OTKL
+-- rotary controls (including their CW/CCW variants). It handles those commands
+-- itself (see SpecComm_PVD_device.lua).
+creators[devices.SpecComm_PVD] = {
+	"avLuaDevice",
+	LockOn_Options.script_path.."SpecComm_PVD/SpecComm_PVD_device.lua",
 	{}
 }
 creators[devices.SUV_27] = {
