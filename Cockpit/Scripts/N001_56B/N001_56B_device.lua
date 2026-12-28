@@ -9,15 +9,12 @@ dofile(LockOn_Options.script_path.."animation_defs.lua")
 -- ======================================================================
 -- DataLink plugin – N001_56B_device.lua  (avLuaDevice backend)
 --
--- N001-56B target-distribution panel: target, fighter, VVOD, SBROS,
--- KP/VEDUS/VEDOM and PARA2/PARA1/GD/OTKL controls.
+-- N001-56B target-distribution panel: target, fighter, VVOD and SBROS controls.
+-- The KP/VEDUS/VEDOM and PARA2/PARA1/GUIDANCE/GD/OTKL rotaries are handled by
+-- the SpecComm_PVD device (see ../SpecComm_PVD/SpecComm_PVD_device.lua).
 -- ======================================================================
 
 local dev = GetSelf()
-
--- Inital value
-local kp_vedus_vedom_position = KP_VEDUS_VEDOM_POSITIONS.VEDOM.position
-local para2_para1_guidance_gd_otkl_position = PARA2_PARA1_GUIDANCE_GD_OTKL_POSITIONS.PARA2.position
 
 local CockpitLightPressAnimationParamHandles = {
 	[device_commands.TARGET_01] = get_param_handle(LIGHT_ANIMATION_PARAMS.LIGHT_TARGET_01),
@@ -50,9 +47,7 @@ end
 
 function post_initialize()
 	register_panel_commands()
-	dev:performClickableAction(device_commands.KP_VEDUS_VEDOM, KP_VEDUS_VEDOM_POSITIONS.VEDOM.arg_value, true)
-	dev:performClickableAction(device_commands.PARA2_PARA1_GUIDANCE_GD_OTKL, PARA2_PARA1_GUIDANCE_GD_OTKL_POSITIONS.PARA2.arg_value, true)
-	log.info("N001-56B: post_initialize complete. Initial positions: KP_VEDUS_VEDOM="..tostring(kp_vedus_vedom_position)..", PARA2_PARA1_GUIDANCE_GD_OTKL="..tostring(para2_para1_guidance_gd_otkl_position))
+	log.info("N001-56B: post_initialize complete.")
 end
 
 local function animate_panel_controls(command, value)
@@ -108,10 +103,6 @@ local function animate_panel_controls(command, value)
 	end
 end
 
-local function normalized_position(value, last_position)
-	return math.max(0, math.min(math.floor(value * last_position + 0.5), last_position))
-end
-
 local function handle_panel_commands(command, value)
 	if command == device_commands.TARGET_01 then
 		print_message_to_user("N001-56B: received command TARGET_01 with value "..tostring(value))
@@ -147,55 +138,6 @@ local function handle_panel_commands(command, value)
 		print_message_to_user("N001-56B: received command FIGHTER_04 with value "..tostring(value))
 	elseif command == device_commands.FIGHTER_GROUP then
 		print_message_to_user("N001-56B: received command FIGHTER_GROUP with value "..tostring(value))
-	elseif command == device_commands.KP_VEDUS_VEDOM then
-		log.info("N001-56B: received command KP_VEDUS_VEDOM with value "..tostring(value))
-		kp_vedus_vedom_position = normalized_position(value, KP_VEDUS_VEDOM_POSITIONS.VEDOM.position)
-		local position_name = lookup_enum_position(KP_VEDUS_VEDOM_POSITIONS, kp_vedus_vedom_position)
-		log.info("N001-56B: received command KP_VEDUS_VEDOM, set to "..position_name.." with value "..tostring(value))
-		print_message_to_user("N001-56B: received command KP_VEDUS_VEDOM, set to "..position_name.." with value "..tostring(value))
-	elseif command == device_commands.PARA2_PARA1_GUIDANCE_GD_OTKL then
-		para2_para1_guidance_gd_otkl_position = normalized_position(value, PARA2_PARA1_GUIDANCE_GD_OTKL_POSITIONS.OTKL.position)
-		local position_name = lookup_enum_position(PARA2_PARA1_GUIDANCE_GD_OTKL_POSITIONS, para2_para1_guidance_gd_otkl_position)
-		log.info("N001-56B: received command PARA2_PARA1_GUIDANCE_GD_OTKL, set to "..position_name.." with value "..tostring(value))
-		print_message_to_user("N001-56B: received command PARA2_PARA1_GUIDANCE_GD_OTKL, set to "..position_name.." with value "..tostring(value))
-	elseif command == device_commands.KP_VEDUS_VEDOM_CW then
-		print_message_to_user("N001-56B: received command KP_VEDUS_VEDOM_CW with value "..tostring(value))
-		log.info("N001-56B: KP_VEDUS_VEDOM position before CW command: "..tostring(kp_vedus_vedom_position))
-		kp_vedus_vedom_position = math.min(kp_vedus_vedom_position + 1, KP_VEDUS_VEDOM_POSITIONS.VEDOM.position)
-		local _, position = lookup_enum_position(KP_VEDUS_VEDOM_POSITIONS, kp_vedus_vedom_position)
-		dev:performClickableAction(device_commands.KP_VEDUS_VEDOM, position.arg_value, false)
-		log.info("N001-56B: KP_VEDUS_VEDOM position after CW command: "..tostring(kp_vedus_vedom_position))
-	elseif command == device_commands.KP_VEDUS_VEDOM_CCW then
-		print_message_to_user("N001-56B: received command KP_VEDUS_VEDOM_CCW with value "..tostring(value))
-		log.info("N001-56B: KP_VEDUS_VEDOM position before CCW command: "..tostring(kp_vedus_vedom_position))
-		kp_vedus_vedom_position = math.max(kp_vedus_vedom_position - 1, KP_VEDUS_VEDOM_POSITIONS.KP.position)
-		local _, position = lookup_enum_position(KP_VEDUS_VEDOM_POSITIONS, kp_vedus_vedom_position)
-		dev:performClickableAction(device_commands.KP_VEDUS_VEDOM, position.arg_value, false)
-		log.info("N001-56B: KP_VEDUS_VEDOM position after CCW command: "..tostring(kp_vedus_vedom_position))
-	elseif command == device_commands.PARA2_PARA1_GUIDANCE_GD_OTKL_CW then
-		print_message_to_user("N001-56B: received command PARA2_PARA1_GUIDANCE_GD_OTKL_CW with value "..tostring(value))
-		para2_para1_guidance_gd_otkl_position = math.min(
-			para2_para1_guidance_gd_otkl_position + 1,
-			PARA2_PARA1_GUIDANCE_GD_OTKL_POSITIONS.OTKL.position
-		)
-		local _, position = lookup_enum_position(PARA2_PARA1_GUIDANCE_GD_OTKL_POSITIONS, para2_para1_guidance_gd_otkl_position)
-		dev:performClickableAction(
-			device_commands.PARA2_PARA1_GUIDANCE_GD_OTKL,
-			position.arg_value,
-			false
-		)
-	elseif command == device_commands.PARA2_PARA1_GUIDANCE_GD_OTKL_CCW then
-		print_message_to_user("N001-56B: received command PARA2_PARA1_GUIDANCE_GD_OTKL_CCW with value "..tostring(value))
-		para2_para1_guidance_gd_otkl_position = math.max(
-			para2_para1_guidance_gd_otkl_position - 1,
-			PARA2_PARA1_GUIDANCE_GD_OTKL_POSITIONS.PARA2.position
-		)
-		local _, position = lookup_enum_position(PARA2_PARA1_GUIDANCE_GD_OTKL_POSITIONS, para2_para1_guidance_gd_otkl_position)
-		dev:performClickableAction(
-			device_commands.PARA2_PARA1_GUIDANCE_GD_OTKL,
-			position.arg_value,
-			false
-		)
 	end
 end
 
