@@ -27,7 +27,7 @@ local function create_button(device, action, stop_action, class_types, hint, arg
     }
 end
 
-local device = devices.DATALINK
+local device = devices.N001_56B
 elements.PNT_TARGET_01 = create_button(device, device_commands.TARGET_01, device_commands.TARGET_01, {class_type.BTN}, _("Target 1"), ANIMATION_ARGS.BTN_TARGET_01)
 elements.PNT_TARGET_02 = create_button(device, device_commands.TARGET_02, device_commands.TARGET_02, {class_type.BTN}, _("Target 2"), ANIMATION_ARGS.BTN_TARGET_02)
 elements.PNT_TARGET_03 = create_button(device, device_commands.TARGET_03, device_commands.TARGET_03, {class_type.BTN}, _("Target 3"), ANIMATION_ARGS.BTN_TARGET_03)

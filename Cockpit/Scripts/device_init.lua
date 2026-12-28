@@ -38,10 +38,18 @@ MainPanel = {
 creators  = {}
 indicators = {}
 
--- The DATALINK device handles overaying the contacts over HDD.
+-- The DATALINK device handles overlaying the contacts over the HDD.
 creators[devices.DATALINK] = {
 	"avLuaDevice",
 	LockOn_Options.script_path.."DataLink/datalink_device.lua",
+	{}
+}
+-- The N001-56B device owns the physical buttons/rotaries for target, fighter,
+-- VVOD, SBROS, KP/VEDUS/VEDOM and PARA2/PARA1/GD/OTKL controls. It handles those
+-- commands itself (see N001_56B_device.lua) and draws its own panel page.
+creators[devices.N001_56B] = {
+	"avLuaDevice",
+	LockOn_Options.script_path.."N001_56B/N001_56B_device.lua",
 	{}
 }
 creators[devices.SUV_27] = {

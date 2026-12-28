@@ -15,6 +15,9 @@ devices["DATALINK"] = counter()
 devices["SUV_27"] = counter()
 devices["SEI_31"] = counter()
 devices["K_DlAE"] = counter()
+-- N001-56B: target-distribution panel. Owns the physical buttons/rotaries for
+-- target, fighter, VVOD, SBROS, KP/VEDUS/VEDOM and PARA2/PARA1/GD/OTKL controls.
+devices["N001_56B"] = counter()
 
 -- Input profiles address plugin devices as 256 * plugin_index + local device index
 -- (same scheme as NS430, which owns plugin index 1 and therefore ids 257+).
@@ -35,6 +38,7 @@ local plugin_detection = dofile(scripts_path.."third_party_plugin_detection.lua"
 
 DATALINK_PLUGIN_INDEX = plugin_detection.is_ns430_loaded() and 2 or 1
 DATALINK_INPUT_DEVICE_ID = MAXIMUM_DEVICE_AMOUNT_IN_CONTEXT * DATALINK_PLUGIN_INDEX + devices.DATALINK
+N001_56B_INPUT_DEVICE_ID = MAXIMUM_DEVICE_AMOUNT_IN_CONTEXT * DATALINK_PLUGIN_INDEX + devices.N001_56B
 if log ~= nil and log.info ~= nil then
-	log.info("DataLink: plugin index = "..DATALINK_PLUGIN_INDEX..", input device id = "..DATALINK_INPUT_DEVICE_ID)
+	log.info("DataLink: plugin index = "..DATALINK_PLUGIN_INDEX..", input device id = "..DATALINK_INPUT_DEVICE_ID..", N001-56B input device id = "..N001_56B_INPUT_DEVICE_ID)
 end
