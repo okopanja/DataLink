@@ -29,7 +29,7 @@ local Options = require('optionsEditor')
 -- Wires the "Unit DataLink" input layer into the engine's Input subsystem.
 -- See gui_input_layer.lua for why this explicit step is necessary.
 do
-    local ok, err = pcall(dofile, lfs.writedir() .. [[Mods\tech\DataLink\Cockpit\Scripts\DataLink\gui_input_layer.lua]])
+    local ok, err = pcall(dofile, lfs.writedir() .. [[Mods\tech\DataLink\Cockpit\Scripts\gui_input_layer.lua]])
     if not ok then
         log.info("DataLink: failed to install GUI input layer hook: " .. tostring(err))
     else
