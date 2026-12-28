@@ -12,12 +12,10 @@ end
 
 devices = {}
 devices["DATALINK"] = counter()
+devices["N001_56B"] = counter() -- target distribution panel
 devices["SUV_27"] = counter()
 devices["SEI_31"] = counter()
 devices["K_DlAE"] = counter()
--- N001-56B: target-distribution panel. Owns the physical buttons/rotaries for
--- target, fighter, VVOD, SBROS, KP/VEDUS/VEDOM and PARA2/PARA1/GD/OTKL controls.
-devices["N001_56B"] = counter()
 
 -- Input profiles address plugin devices as 256 * plugin_index + local device index
 -- (same scheme as NS430, which owns plugin index 1 and therefore ids 257+).
