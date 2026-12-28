@@ -7,9 +7,6 @@ dofile(LockOn_Options.script_path..[[Datalink\definitions.lua]])
 local plugin_detection = dofile(LockOn_Options.script_path.."third_party_plugin_detection.lua")
 local contactProcessor = require("ContactProcessor")
 
-local suv27 = dofile(LockOn_Options.script_path.."DataLink/SUV27.lua")
-
-
 -- ======================================================================
 -- DataLink plugin – datalink_device.lua  (avLuaDevice backend)
 --
