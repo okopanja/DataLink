@@ -1,10 +1,8 @@
 local ContactProcessor = {}
 local Logging = require("Utils.Logging").new("DataLink.log")
 local Contact = require("Contact")
-local net = require("net")
 local UnitData = require("UnitData")
 local GlobalData = require("GlobalData")
-local Options = require('optionsEditor')
 local DCSTimer = require("DCSTimer")
 local Table = require("Utils.Table")
 dofile(lfs.writedir() .. [[Mods\tech\DataLink\Cockpit\Scripts\common.lua]])
@@ -21,34 +19,35 @@ end
 
 function ContactProcessor:initialize()
     self:configure()
-    DCS.setUserCallbacks({
-        onNetMissionChanged = function(missionName)
-            self:configure()
-            if self.enabled == false then return end
-            self:onNetMissionChanged(missionName)
-        end,
-        onSimulationFrame = function()
-            if self.enabled == false then return end
-            if self.active then
-                self:onSimulationFrame()
-            end
-        end,
-        onActivatePlane = function(airplaneID)
-            if self.enabled == false then return end
-            self:onActivatePlane(airplaneID)
-        end,
-        onNetDisconnect = function(arg1, arg2)
-            if self.enabled == false then return end
-            Logging:info("ContactProcessor:onNetDisconnect")
-            self.active = false
-        end,
-    })
+    -- DCS.setUserCallbacks({
+    --     onNetMissionChanged = function(missionName)
+    --         self:configure()
+    --         if self.enabled == false then return end
+    --         self:onNetMissionChanged(missionName)
+    --     end,
+    --     onSimulationFrame = function()
+    --         if self.enabled == false then return end
+    --         if self.active then
+    --             self:onSimulationFrame()
+    --         end
+    --     end,
+    --     onActivatePlane = function(airplaneID)
+    --         if self.enabled == false then return end
+    --         self:onActivatePlane(airplaneID)
+    --     end,
+    --     onNetDisconnect = function(arg1, arg2)
+    --         if self.enabled == false then return end
+    --         Logging:info("ContactProcessor:onNetDisconnect")
+    --         self.active = false
+    --     end,
+    -- })
     Logging:info("ContactProcessor: "..tostring(self.enabled))
 end
 
 function ContactProcessor:configure()
     GlobalData:updateServerExportSettings()
-    self.enabled = Options.getOption("plugins.DataLink.generalEnabled") and GlobalData:isOwnshipExportAllowed()
+    -- TODO: this should we switched to cockpit internal function
+    self.enabled = get_plugin_option_value("DataLink", "generalEnabled", "local")
     Logging:info("ContactProcessor.enabled: "..tostring(self.enabled))
 end
 
@@ -188,7 +187,9 @@ function ContactProcessor:corellateContact(contact)
 end
 
 function ContactProcessor:updateOwnContact()
-    self.ownContact = Contact:new({id = net.get_my_player_id()})
+    if self.ownContact == nil then
+        self.ownContact = Contact:new({id = self.dataLinkTransiever.sender_uuid})
+    end
     local selfData = Export.LoGetSelfData()
     if selfData == nil then
         return nil

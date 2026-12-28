@@ -38,13 +38,43 @@ MainPanel = {
 creators  = {}
 indicators = {}
 
--- The DATALINK device handles overaying the contacts over HDD.
+-- The DATALINK device handles overlaying the contacts over the HDD.
 creators[devices.DATALINK] = {
 	"avLuaDevice",
 	LockOn_Options.script_path.."DataLink/datalink_device.lua",
 	{}
 }
-
+-- The N001-56B device owns the physical buttons for target, fighter,
+-- VVOD and SBROS controls. It handles those commands itself
+-- (see N001_56B_device.lua) and draws its own panel page.
+creators[devices.N001_56B] = {
+	"avLuaDevice",
+	LockOn_Options.script_path.."N001_56B/N001_56B_device.lua",
+	{}
+}
+-- The SpecComm_PVD device owns the KP/VEDUS/VEDOM and PARA2/PARA1/GUIDANCE/GD/OTKL
+-- rotary controls (including their CW/CCW variants). It handles those commands
+-- itself (see SpecComm_PVD_device.lua).
+creators[devices.SpecComm_PVD] = {
+	"avLuaDevice",
+	LockOn_Options.script_path.."SpecComm_PVD/SpecComm_PVD_device.lua",
+	{}
+}
+creators[devices.SUV_27] = {
+	"avLuaDevice",
+	LockOn_Options.script_path.."SUV_27/SUV_27_device.lua",
+	{devices.K_DlAE, devices.SEI_31}
+}
+creators[devices.K_DlAE] = {
+	"avLuaDevice",
+	LockOn_Options.script_path.."K_DlAE/K_DlAE_device.lua",
+	{devices.SUV_27}
+}
+creators[devices.SEI_31] = {
+	"avLuaDevice",
+	LockOn_Options.script_path.."SEI_31/SEI_31_device.lua",
+	{}
+}
 -- Crete the indicator
 -- ccIndicator is a built-in DCS class. No custom binary required.
 -- The init file controls viewport position; the page file draws content.
